@@ -2,29 +2,20 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { getPropertyBySlugOrId } from '@/lib/actions/property.actions';
 import { PropertyGallery } from '@/components/imoveis/PropertyGallery';
 import { VideoEmbed } from '@/components/imoveis/VideoEmbed';
+import { PropertyShareActions } from '@/components/imoveis/PropertyShareActions';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/home/Footer';
-import {
-  Bed,
-  Square,
-  Bath,
-  Car,
-  CheckCircle2,
-  MapPin,
-  ArrowLeft,
-  MessageSquare,
-  Building,
-  Calendar,
-  Compass
-} from 'lucide-react';
-import Link from 'next/link';
 import { WHATSAPP_URL } from '@/lib/constants';
-import { PropertyShareActions } from '@/components/imoveis/PropertyShareActions';
+import { seaDistance } from '@/lib/distance';
 
 const BASE_URL = 'https://imoveiscapaonovo.com.br';
+/** Limite da régua de distância do mar, em metros */
+const SCALE_METERS = 500;
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(value);
@@ -84,6 +75,16 @@ const amenityMap: Record<string, string> = {
   air_conditioning: 'Ar Condicionado',
   fireplace: 'Lareira',
   ocean_view: 'Vista para o Mar',
+  view_sea: 'Vista para o Mar',
+  view_panoramic: 'Vista Panorâmica',
+  closet: 'Closet',
+  heating: 'Calefação',
+  decorated: 'Decorado',
+  ofuro: 'Ofurô',
+  alarm: 'Alarme',
+  cctv: 'Circuito de TV',
+  electric_fence: 'Cerca Elétrica',
+  gate_house: 'Guarita',
   garden: 'Jardim',
   suite: 'Suíte Master'
 };
@@ -91,6 +92,8 @@ const amenityMap: Record<string, string> = {
 function formatAmenity(key: string) {
   return amenityMap[key] || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 export default async function PropertyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -103,6 +106,33 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   const property = result.property;
   const priceFormatted = formatCurrency(property.price);
   const mainImageUrl = property.images?.find((i: any) => i.isMain)?.url || property.images?.[0]?.url;
+  const location = property.location || property.address || '';
+  const distance = seaDistance(property);
+  const pin = distance ? Math.min(distance.meters / SCALE_METERS, 1) * 100 : 0;
+
+  const f = property.features || {};
+  // números zerados são campos não preenchidos: não aparecem
+  const facts = [
+    f.area > 0 && { value: `${f.area} m²`, label: 'área' },
+    f.bedrooms > 0 && { value: f.bedrooms, label: plural(f.bedrooms, 'dormitório', 'dormitórios') },
+    f.suites > 0 && { value: f.suites, label: plural(f.suites, 'suíte', 'suítes') },
+    f.bathrooms > 0 && { value: f.bathrooms, label: plural(f.bathrooms, 'banheiro', 'banheiros') },
+    f.parking > 0 && { value: f.parking, label: plural(f.parking, 'vaga', 'vagas') },
+  ].filter(Boolean) as { value: string | number; label: string }[];
+
+  const costs = [
+    property.values?.condo > 0 && ['Condomínio', formatCurrency(property.values.condo)],
+    property.values?.iptu > 0 && ['IPTU anual', formatCurrency(property.values.iptu)],
+  ].filter(Boolean) as [string, string][];
+
+  const building = [
+    property.buildingInfo?.year && ['Construção', property.buildingInfo.year],
+    property.buildingInfo?.position && ['Posição solar', property.buildingInfo.position],
+    property.buildingInfo?.condition && ['Condição', property.buildingInfo.condition],
+  ].filter(Boolean) as [string, string | number][];
+
+  const visitUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Gostaria de agendar uma visita exclusiva para o imóvel: ${property.title}. Poderiam me dar mais informações?`)}`;
+  const doubtUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Tenho interesse no imóvel que encontrei no site: ${property.title}.`)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -125,244 +155,157 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   };
 
   return (
-    <main className="min-h-screen bg-[#f9f9f9] text-[#001629]">
+    <main className="min-h-screen bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Header />
 
-      {/* Floating Glass Navigation */}
-      <div className="sticky top-20 z-40 bg-[#f9f9f9]/70 backdrop-blur-[20px]">
-        <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/imoveis" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#001629]/60 hover:text-accent transition-colors">
-            <ArrowLeft size={16} />
-            Voltar para Portfólio
+      <div className="wrap flex flex-col pt-[76px] md:pt-24">
+        <div className="order-1 flex items-center justify-between gap-4 py-2 md:mb-2">
+          <Link href="/imoveis" className="flex items-center gap-2 py-2 text-sm whitespace-nowrap text-texto transition-colors hover:text-primary">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Voltar aos imóveis
           </Link>
-          
-          <PropertyShareActions 
-            title={property.title} 
+          <PropertyShareActions
+            title={property.title}
             slug={property.slug}
-            mainImage={property.images?.find((i: any) => i.isMain)?.url || property.images?.[0]?.url || '/placeholder.jpg'}
+            mainImage={mainImageUrl || '/images/prop1.jpg'}
             price={priceFormatted}
-            bedrooms={property.features?.bedrooms}
-            area={property.features?.area}
+            bedrooms={f.bedrooms}
+            area={f.area}
           />
+        </div>
+
+        {/* No celular as fotos vêm antes do título; no computador, depois */}
+        <div className="order-3 mt-4 grid items-end gap-3 md:order-2 md:mt-0 md:mb-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
+          <div>
+            {property.exclusivity && (
+              <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 text-[13px] font-semibold text-white">Exclusividade</span>
+            )}
+            <h1 className="max-w-[30ch] text-[clamp(26px,3.2vw,42px)] leading-[1.12]">{property.title}</h1>
+            <p className="mt-2 text-sm text-texto">
+              {[location, distance && (distance.meters === 0 ? distance.label.toLowerCase() : `a ${distance.label}`)].filter(Boolean).join(', ')}
+            </p>
+          </div>
+          <p className="-order-1 font-serif text-[clamp(32px,4vw,52px)] leading-none whitespace-nowrap tabular-nums md:order-none">
+            {priceFormatted}
+          </p>
+        </div>
+
+        <div className="order-2 md:order-3">
+          <PropertyGallery title={property.title} images={property.images} mainImageFallback="/images/prop1.jpg" />
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-6 py-12 md:py-24">
-        {/* Editorial Hero Layout with Overlap */}
-        <div className="relative mb-24 md:mb-32">
-          {/* Typographic Hero */}
-          <div className="w-full md:w-3/4 lg:w-2/3 relative z-20 pb-8 md:pb-0 md:mb-[-100px]">
-            <div className="inline-flex items-center gap-3 mb-8 bg-[#1A1A1A] px-4 py-2 shadow-[0_20px_40px_rgba(0,22,41,0.06)]">
-              <span className="text-accent text-xs font-serif italic">Status</span>
-              <span className="text-white text-[10px] font-black uppercase tracking-[0.2em]">
-                Exclusividade
-              </span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-serif text-[#001629] leading-[1.1] mb-6">
-              {property.title}
-            </h1>
-            
-            <div className="flex items-center gap-2 text-[#001629]/60 font-sans text-sm tracking-widest uppercase mb-6">
-              <MapPin size={16} className="text-accent" />
-              {property.location || property.address || ''}
-            </div>
-          </div>
+      <div className="wrap grid items-start gap-[clamp(32px,6vw,96px)] py-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:pt-14 lg:pb-24">
+        <div className="min-w-0 divide-y divide-linha [&>section]:py-8 [&>section:first-child]:pt-0">
+          {facts.length > 0 && (
+            <section aria-label="Características">
+              <dl className="flex flex-wrap gap-x-11 gap-y-4">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex flex-col-reverse">
+                    <dt className="text-sm text-texto">{fact.label}</dt>
+                    <dd className="font-serif text-[34px] leading-tight tabular-nums">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
 
-          {/* Property Gallery (Overlapped) */}
-          <div className="w-full relative z-10">
-             <PropertyGallery
-              title={property.title}
-              images={property.images}
-              mainImageFallback="/placeholder.jpg"
-              propertyId={property._id}
-              propertySlug={property.slug}
-              source="galeria-imovel"
-             />
-          </div>
+          {distance && (
+            <section>
+              <h2 className="mb-1 text-[26px]">Distância do mar</h2>
+              <div className="relative mt-11 mb-3 h-2 rounded-full faixa-mar">
+                <span
+                  className="absolute top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-primary shadow-[0_2px_8px_rgba(8,32,47,0.35)]"
+                  style={{ left: `clamp(11px, ${pin}%, calc(100% - 11px))` }}
+                />
+                <span
+                  className="absolute bottom-5 text-sm font-semibold whitespace-nowrap"
+                  style={{ left: `${pin}%`, transform: `translateX(-${pin}%)` }}
+                >
+                  {distance.label}
+                </span>
+              </div>
+              <div className="flex justify-between text-[13px] text-texto">
+                <span>Mar</span>
+                <span>{SCALE_METERS} m ou mais</span>
+              </div>
+            </section>
+          )}
+
+          {property.description && (
+            <section>
+              <h2 className="mb-4 text-[26px]">Sobre o imóvel</h2>
+              <p className="max-w-[65ch] text-[17px] leading-[1.75] whitespace-pre-line">{property.description}</p>
+            </section>
+          )}
+
+          {property.amenities?.length > 0 && (
+            <section>
+              <h2 className="mb-4 text-[26px]">Diferenciais e comodidades</h2>
+              <ul className="flex flex-wrap gap-2">
+                {property.amenities.map((amenity: string) => (
+                  <li key={amenity} className="rounded-full bg-nevoa px-3.5 py-2 text-sm">{formatAmenity(amenity)}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {building.length > 0 && (
+            <section>
+              <h2 className="mb-4 text-[26px]">Detalhes técnicos</h2>
+              <dl className="flex flex-wrap gap-x-11 gap-y-4">
+                {building.map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-sm text-texto">{label}</dt>
+                    <dd className="font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {(property.youtubeId || property.instagramUrl) && (
+            <section>
+              <VideoEmbed youtubeUrl={property.youtubeId} instagramUrl={property.instagramUrl} title={property.title} />
+            </section>
+          )}
         </div>
 
-        {/* Content & Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-16">
-          
-          {/* Main Details */}
-          <div className="lg:col-span-8 space-y-20">
-            
-            {/* Minimal Metrics Dashboard */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {[
-                { icon: <Square size={24} />, label: "Área Total", value: `${property.features?.area || 0}m²` },
-                { icon: <Bed size={24} />, label: "Dormitórios", value: property.features?.bedrooms || 0 },
-                { icon: <Bath size={24} />, label: "Banheiros", value: property.features?.bathrooms || 0 },
-                { icon: <Car size={24} />, label: "Vagas", value: property.features?.parking || 0 },
-              ].map((item, idx) => (
-                <div key={idx} className="flex flex-col items-start">
-                  <div className="text-accent mb-4">{item.icon}</div>
-                  <span className="text-3xl font-serif text-[#001629] mb-1">{item.value}</span>
-                  <span className="text-[10px] text-[#001629]/50 uppercase tracking-[0.2em] font-bold">{item.label}</span>
+        <aside className="rounded-[18px] bg-primary p-7 text-white lg:sticky lg:top-[100px]">
+          <div className="mb-5 flex items-center gap-3.5">
+            <Image src="/images/leninekerber.jpg" alt="Lenine Kerber" width={120} height={120} className="h-[60px] w-[60px] shrink-0 rounded-full object-cover" />
+            <div>
+              <p className="font-serif text-[21px]">Lenine Kerber</p>
+              <p className="text-[13px] text-white/75">Corretor, CRECI-RS 85.784F</p>
+            </div>
+          </div>
+          {costs.length > 0 && (
+            <dl className="mb-2 flex flex-col gap-2 border-b border-white/20 pb-4 text-sm">
+              {costs.map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4">
+                  <dt>{label}</dt>
+                  <dd className="tabular-nums">{value}</dd>
                 </div>
               ))}
-            </div>
-
-            {/* Building Info (If available) */}
-            {(property.buildingInfo?.year || property.buildingInfo?.position || property.buildingInfo?.condition) && (
-              <div className="bg-[#002B49]/5 p-8 md:p-12">
-                 <h3 className="text-xl font-serif text-[#001629] mb-8">
-                  Detalhes <span className="italic text-accent">Técnicos</span>
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {property.buildingInfo?.year && (
-                    <div className="flex items-center gap-4">
-                      <Calendar size={20} className="text-[#001629]/30" />
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-[#001629]/50 mb-1">Construção</span>
-                        <span className="font-bold text-sm tracking-wide">{property.buildingInfo.year}</span>
-                      </div>
-                    </div>
-                  )}
-                  {property.buildingInfo?.position && (
-                    <div className="flex items-center gap-4">
-                      <Compass size={20} className="text-[#001629]/30" />
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-[#001629]/50 mb-1">Posição Solar</span>
-                        <span className="font-bold text-sm tracking-wide">{property.buildingInfo.position}</span>
-                      </div>
-                    </div>
-                  )}
-                  {property.buildingInfo?.condition && (
-                    <div className="flex items-center gap-4">
-                      <Building size={20} className="text-[#001629]/30" />
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-[#001629]/50 mb-1">Condição</span>
-                        <span className="font-bold text-sm tracking-wide">{property.buildingInfo.condition}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Editorial Description */}
-            <div className="max-w-3xl">
-              <h3 className="text-3xl font-serif text-[#001629] mb-8">
-                A Experiência <span className="italic text-accent">do Imóvel</span>
-              </h3>
-              <p className="text-[#001629]/80 leading-[1.8] text-lg font-sans font-light whitespace-pre-line">
-                {property.description}
-              </p>
-            </div>
-
-            {/* Amenities Grid */}
-            {property.amenities && property.amenities.length > 0 && (
-              <div className="bg-white p-10 md:p-16 shadow-[0_20px_40px_rgba(0,22,41,0.03)]">
-                <h3 className="text-2xl font-serif text-[#001629] mb-10">
-                  Diferenciais & <span className="italic text-accent">Comodidades</span>
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6">
-                  {property.amenities.map((feature: string, idx: number) => (
-                    <div key={idx} className="flex items-center gap-4 text-[#001629]/80">
-                      <CheckCircle2 size={18} className="text-accent" />
-                      <span className="text-sm font-medium tracking-wide">{formatAmenity(feature)}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Video Tour — YouTube or Instagram */}
-            {(property.youtubeId || property.instagramUrl) && (
-              <VideoEmbed
-                youtubeUrl={property.youtubeId}
-                instagramUrl={property.instagramUrl}
-                title={property.title}
-              />
-            )}
-
-          </div>{/* end lg:col-span-8 */}
-
-          {/* Sticky Sidebar */}
-          <div className="lg:col-span-4 relative">
-            <div className="sticky top-32 z-30 flex flex-col gap-8">
-              
-              {/* Premium Price Card */}
-              <div className="bg-[#001629] text-white p-10 lg:p-12 shadow-[0_40px_80px_rgba(0,22,41,0.15)] relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 blur-[50px] pointer-events-none" />
-                
-                <span className="text-accent text-[10px] font-black uppercase tracking-[0.3em] mb-4 block">
-                  Valor de Investimento
-                </span>
-                
-                <div className="text-4xl lg:text-5xl font-serif italic mb-10">
-                  {priceFormatted}
-                </div>
-                
-                {/* Bug Fix: Only render if value is greater than 0 explicitly */}
-                {((property.values?.iptu ?? 0) > 0 || (property.values?.condo ?? 0) > 0) && (
-                  <div className="space-y-5 mb-10 pt-8 border-t border-white/10">
-                    {(property.values?.iptu ?? 0) > 0 && (
-                      <div className="flex justify-between items-center text-xs tracking-widest uppercase">
-                        <span className="text-white/40">IPTU anual</span>
-                        <span className="font-bold tracking-widest">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(property.values!.iptu)}</span>
-                      </div>
-                    )}
-                    {(property.values?.condo ?? 0) > 0 && (
-                      <div className="flex justify-between items-center text-xs tracking-widest uppercase">
-                        <span className="text-white/40">Condomínio</span>
-                        <span className="font-bold tracking-widest">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(property.values!.condo)}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Botões Funcionais de Contato Direcionados ao WhatsApp */}
-                <a 
-                  href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Gostaria de agendar uma visita exclusiva para o imóvel: ${property.title}. Poderiam me dar mais informações?`)}`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="w-full bg-accent text-white py-5 px-6 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-[#b0904a] transition-colors duration-300 mb-4 rounded-sm flex items-center justify-center relative overflow-hidden group"
-                >
-                  <span className="relative z-10 w-full text-center">Agendar Visita Exclusiva</span>
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                </a>
-                
-                <a 
-                  href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Tenho interesse no imóvel que encontrei no site: ${property.title}.`)}`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-3 bg-white/5 border border-white/10 py-5 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-white/10 transition-colors duration-300 rounded-sm group"
-                >
-                  <MessageSquare size={16} className="text-accent group-hover:scale-110 transition-transform" />
-                  <span>Falar no WhatsApp</span>
-                </a>
-              </div>
-
-              {/* Agent Info - Inside the sticky flow to never roll under the card */}
-              <div className="bg-[#f9f9f9] p-8 flex items-center gap-6 group cursor-pointer hover:bg-white transition-colors border border-[#001629]/5">
-                <div className="w-16 h-16 rounded-full bg-[#001629]/5 overflow-hidden relative transition-all duration-500 border border-[#001629]/10 shrink-0">
-                  <Image
-                    src="/images/leninekerber.jpg"
-                    alt="Lenine Kerber"
-                    width={128}
-                    height={128}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden">
-                  <span className="text-[10px] text-accent uppercase tracking-[0.2em] font-black block mb-1">CORRETOR</span>
-                  <h4 className="font-serif text-lg text-[#001629] truncate">Lenine Kerber</h4>
-                  <p className="text-[10px] text-[#001629]/50 mt-1 uppercase tracking-widest truncate">CRECI-RS 85.784</p>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
+            </dl>
+          )}
+          <a href={visitUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-3 w-full">Agendar visita</a>
+          <a href={doubtUrl} target="_blank" rel="noopener noreferrer" className="btn btn-glass mt-3 w-full">Tirar dúvidas no WhatsApp</a>
+        </aside>
       </div>
 
       <Footer />
+
+      {/* Barra fixa no celular */}
+      <div aria-hidden="true" className="h-16 bg-nevoa lg:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-linha bg-white px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+        <span className="text-xl font-semibold tabular-nums">{priceFormatted}</span>
+        <a href={visitUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid">Agendar visita</a>
+      </div>
     </main>
   );
 }

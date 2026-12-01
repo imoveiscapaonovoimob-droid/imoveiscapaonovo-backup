@@ -11,17 +11,12 @@ import { trackMetaEvent } from "@/components/analytics/MetaPixel";
    ──────────────────────────────────────────── */
 const WHATSAPP_PHONE = "5551992340058";
 
-/* Delay em ms antes do chat abrir automaticamente */
-const AUTO_OPEN_DELAY = 30_000;
-
 /* ────────────────────────────────────────────
    Props (extensíveis)
    ──────────────────────────────────────────── */
 interface FloatingWhatsAppChatProps {
   /** Número de WhatsApp com DDI (sem "+" ou espaços) */
   phoneNumber?: string;
-  /** Delay em ms para auto-abertura (default: 30s) */
-  autoOpenDelay?: number;
 }
 
 /* ────────────────────────────────────────────
@@ -29,41 +24,32 @@ interface FloatingWhatsAppChatProps {
    ──────────────────────────────────────────── */
 export default function FloatingWhatsAppChat({
   phoneNumber = WHATSAPP_PHONE,
-  autoOpenDelay = AUTO_OPEN_DELAY,
 }: FloatingWhatsAppChatProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [hasBeenOpened, setHasBeenOpened] = useState(false);
+  const [openedAt, setOpenedAt] = useState("");
   const [message, setMessage] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
 
-  // Esconder no painel admin
+  /* Foco no input ao abrir */
+  useEffect(() => {
+    if (!isOpen) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 200);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
+  // Esconder no painel admin (depois dos hooks)
   if (pathname?.startsWith("/admin")) {
     return null;
   }
 
-  /* Timer de auto-abertura (30 s após montagem) */
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-      setHasBeenOpened(true);
-    }, autoOpenDelay);
-
-    return () => clearTimeout(timer);
-  }, [autoOpenDelay]);
-
-  /* Foco no input ao abrir */
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 400);
-    }
-  }, [isOpen]);
-
-  /* Horário simulado no balão */
-  const fakeTime = new Date().toLocaleTimeString("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  // na página do imóvel o celular já tem a barra fixa de visita
+  const hideOnPhone = pathname?.startsWith("/imoveis/");
 
   /* Submissão → abre wa.me em nova aba */
   const handleSubmit = (e: FormEvent) => {
@@ -78,8 +64,8 @@ export default function FloatingWhatsAppChat({
   };
 
   const handleOpen = () => {
+    setOpenedAt(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
     setIsOpen(true);
-    setHasBeenOpened(true);
   };
 
   const handleClose = () => setIsOpen(false);
@@ -98,18 +84,14 @@ export default function FloatingWhatsAppChat({
           ═══════════════════════════════════════════ */}
       <div
         className={`
-          fixed z-[200] transition-all duration-500 ease-out
+          fixed z-[200] origin-bottom-right transition-[opacity,translate,scale,visibility] duration-200 ease-out move-safe
           ${isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
-            : "opacity-0 translate-y-8 pointer-events-none scale-95"
+            ? "visible opacity-100 translate-y-0 scale-100"
+            : "invisible opacity-0 translate-y-2 scale-95"
           }
-          /* Desktop */
-          bottom-[100px] right-6 md:right-8
-          w-[calc(100vw-48px)] max-w-[380px]
-          /* Mobile: ajuste de margens */
-          sm:w-[380px]
+          bottom-[88px] right-5 md:right-8
+          w-[calc(100vw-40px)] max-w-[380px]
         `}
-        style={{ willChange: "transform, opacity" }}
       >
         <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-white/10 flex flex-col max-h-[520px]">
 
@@ -129,8 +111,6 @@ export default function FloatingWhatsAppChat({
                   className="object-cover w-full h-full"
                 />
               </div>
-              {/* Indicador online */}
-              <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#25D366] border-2 border-[#075E54] rounded-full" />
             </div>
 
             {/* Nome e status */}
@@ -139,8 +119,7 @@ export default function FloatingWhatsAppChat({
                 Lenine Kerber Corretor
               </p>
               <p className="text-[#25D366] text-xs font-medium flex items-center gap-1">
-                <span className="inline-block w-1.5 h-1.5 bg-[#25D366] rounded-full animate-pulse" />
-                Online
+                Corretor em Capão Novo
               </p>
             </div>
 
@@ -186,7 +165,7 @@ export default function FloatingWhatsAppChat({
                 </p>
                 {/* Horário */}
                 <span className="block text-right text-[10px] text-gray-400 mt-1 -mb-0.5">
-                  {fakeTime}
+                  {openedAt}
                 </span>
               </div>
             </div>
@@ -221,28 +200,20 @@ export default function FloatingWhatsAppChat({
           BOTÃO FLUTUANTE (visível quando o chat está fechado)
           ═══════════════════════════════════════════ */}
       <button
-        onClick={handleOpen}
+        type="button"
+        onClick={isOpen ? handleClose : handleOpen}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? "Fechar chat do WhatsApp" : "Abrir chat do WhatsApp"}
         className={`
-          fixed z-[200] bottom-[100px] right-6 md:right-8
-          w-14 h-14 rounded-full
-          bg-[#25D366] text-white
-          shadow-[0_6px_20px_rgba(37,211,102,0.45)]
-          hover:bg-[#1da851] hover:scale-110
-          active:scale-95
-          transition-all duration-300 ease-out
-          flex items-center justify-center
-          ${isOpen ? "opacity-0 pointer-events-none scale-75" : "opacity-100 pointer-events-auto scale-100"}
-          ${!hasBeenOpened ? "animate-bounce" : ""}
+          fixed z-[200] bottom-5 right-5 md:right-8
+          w-14 h-14 rounded-full bg-[#1f9d55] text-white
+          shadow-[0_10px_24px_-8px_rgba(8,32,47,0.5)]
+          transition-transform duration-150 ease-out active:scale-95
+          items-center justify-center
+          ${hideOnPhone ? "hidden lg:flex" : "flex"}
         `}
-        aria-label="Abrir chat do WhatsApp"
       >
         <WhatsAppIcon className="w-7 h-7" />
-        {/* Badge de notificação */}
-        {!hasBeenOpened && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-md animate-pulse">
-            1
-          </span>
-        )}
       </button>
     </>
   );

@@ -32,16 +32,16 @@ export default async function SearchResultsPage(props: {
       <Header />
       
       {/* Search Header */}
-      <div className="pt-32 pb-12 bg-[#002B49]">
+      <div className="bg-ceu pt-[116px] pb-10">
         <div className="max-w-[1200px] mx-auto px-6">
-          <h1 className="font-noto text-4xl md:text-5xl text-white mb-2 brightness-125">
+          <h1 className="text-4xl md:text-5xl mb-2">
             Resultados da Busca
           </h1>
-          <p className="font-manrope text-sm text-white/60 tracking-widest uppercase mb-12">
+          <p className="text-texto">
             Encontramos {properties.length} imóveis para você
           </p>
         </div>
-        <div className="relative -mb-20 z-10">
+        <div className="wrap relative z-10 -mb-16 mt-8">
           <SearchBar />
         </div>
       </div>

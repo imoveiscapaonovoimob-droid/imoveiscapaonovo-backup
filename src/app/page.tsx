@@ -1,34 +1,28 @@
 import React from "react";
 import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/home/Hero";
-import { PropertyGrid } from "@/components/home/PropertyGrid";
-import { ProfileSearch } from "@/components/home/ProfileSearch";
-import { Guide } from "@/components/home/Guide";
-import { Blog } from "@/components/home/Blog";
-import { CTA } from "@/components/home/CTA";
-import { Footer } from "@/components/home/Footer";
-
-import { MarketStats } from "@/components/home/MarketStats";
-import { ComparisonTable } from "@/components/home/ComparisonTable";
-import { InvestmentInsights } from "@/components/home/InvestmentInsights";
-import { SEOBlock } from "@/components/home/SEOBlock";
+import { NewListings } from "@/components/home/NewListings";
 import { BarraNorteBanner } from "@/components/home/BarraNorteBanner";
+import { SeaFinder } from "@/components/home/SeaFinder";
+import { TypeList } from "@/components/home/TypeList";
+import { Broker } from "@/components/home/Broker";
+import { LocalGuide } from "@/components/home/LocalGuide";
+import { Footer } from "@/components/home/Footer";
+import { getHomeData } from "@/lib/home-data";
 
-export default function Home() {
+export default async function Home() {
+  const { total, latest, sea, types } = await getHomeData();
+
   return (
     <main className="min-h-screen">
       <Header />
-      <Hero />
-      <PropertyGrid />
-      <BarraNorteBanner />
-      <MarketStats />
-      <ProfileSearch />
-      <SEOBlock />
-      <ComparisonTable />
-      <Guide />
-      <Blog />
-      <InvestmentInsights />
-      <CTA />
+      <Hero total={total} />
+      <NewListings items={latest} />
+      <BarraNorteBanner sectionClassName="pb-[clamp(64px,9vw,128px)]" containerClassName="wrap" />
+      <SeaFinder ranges={sea} />
+      <TypeList types={types} />
+      <Broker />
+      <LocalGuide />
       <Footer />
     </main>
   );

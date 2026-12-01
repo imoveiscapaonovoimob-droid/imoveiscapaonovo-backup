@@ -1,6 +1,6 @@
 'use client';
 
-import { Share2, Instagram, Link as LinkIcon, Heart, Loader2 } from 'lucide-react';
+import { Share2, Instagram, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 
 interface PropertyShareActionsProps {
@@ -40,7 +40,6 @@ export function PropertyShareActions({ title, slug, mainImage, price, bedrooms, 
       navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-      alert('Link copiado para a área de transferência!');
     }
   };
 
@@ -231,37 +230,18 @@ export function PropertyShareActions({ title, slug, mainImage, price, bedrooms, 
     }
   };
 
+  const action = "flex h-11 items-center justify-center gap-2 rounded-full bg-nevoa px-4 text-sm font-semibold text-primary transition-transform duration-150 ease-out active:scale-95 disabled:opacity-50";
+
   return (
-    <>
-      <div className="flex items-center gap-2 md:gap-4">
-        {/* Botão de Link Tradicional */}
-        <button 
-          onClick={handleShareLink}
-          className="p-2 flex items-center justify-center text-[#001629]/60 hover:text-accent transition-colors bg-white/50 hover:bg-white rounded-full group relative"
-          title="Compartilhar Link"
-        >
-          <Share2 size={18} className={copied ? "text-green-600 scale-110 transition-transform" : "group-hover:scale-110 transition-transform"} />
-        </button>
-
-        {/* Botão de Post Instagram */}
-        <button 
-          onClick={handleInstagramExport}
-          disabled={isGenerating}
-          className="px-4 py-2 flex items-center justify-center gap-2 text-white bg-gradient-to-tr from-[#E1306C] to-[#833AB4] hover:opacity-90 font-bold text-[10px] uppercase tracking-widest transition-all rounded-sm shadow-md disabled:opacity-50"
-          title="Exportar para Instagram Feed"
-        >
-          {isGenerating ? <Loader2 size={16} className="animate-spin" /> : <Instagram size={16} />}
-          <span className="hidden md:inline">{isGenerating ? 'Gerando...' : 'Post Instagram'}</span>
-        </button>
-
-        {/* Botão Favoritos */}
-        <button 
-          className="p-2 text-[#001629]/60 hover:text-accent transition-colors bg-white/50 hover:bg-white rounded-full group hidden md:flex"
-          title="Salvar nos Favoritos"
-        >
-          <Heart size={18} className="group-hover:scale-110 transition-transform" />
-        </button>
-      </div>
-    </>
+    <div className="flex items-center gap-2">
+      <button type="button" onClick={handleShareLink} className={action} title="Compartilhar link">
+        <Share2 size={17} aria-hidden="true" />
+        <span>{copied ? 'Link copiado' : 'Compartilhar'}</span>
+      </button>
+      <button type="button" onClick={handleInstagramExport} disabled={isGenerating} className={action} title="Exportar para Instagram">
+        {isGenerating ? <Loader2 size={17} className="animate-spin" /> : <Instagram size={17} aria-hidden="true" />}
+        <span className="sr-only md:not-sr-only">{isGenerating ? 'Gerando...' : 'Post Instagram'}</span>
+      </button>
+    </div>
   );
 }

@@ -60,7 +60,7 @@ export default async function CondominiumPage({ params }: { params: Promise<{ sl
     <main className="min-h-screen bg-[#f9f9f9] text-[#001629]">
       <Header />
 
-      <div className="sticky top-20 z-40 bg-[#f9f9f9]/70 backdrop-blur-[20px]">
+      <div className="pt-[76px]">
         <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center">
           <Link href="/condominios" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#001629]/60 hover:text-accent transition-colors">
             <ArrowLeft size={16} />
@@ -69,9 +69,9 @@ export default async function CondominiumPage({ params }: { params: Promise<{ sl
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-6 py-12 md:py-24">
-        <div className="relative mb-24 md:mb-32">
-          <div className="w-full md:w-3/4 lg:w-2/3 relative z-20 pb-8 md:pb-0 md:mb-[-100px]">
+      <div className="max-w-[1400px] mx-auto px-6 pt-6 pb-12 md:pb-24">
+        <div className="mb-16 md:mb-24">
+          <div className="w-full md:w-3/4 lg:w-2/3 pb-8">
             <div className="inline-flex items-center gap-3 mb-8 bg-[#1A1A1A] px-4 py-2 shadow-[0_20px_40px_rgba(0,22,41,0.06)]">
               <Building2 size={14} className="text-accent" />
               <span className="text-white text-[10px] font-black uppercase tracking-[0.2em]">
@@ -93,10 +93,7 @@ export default async function CondominiumPage({ params }: { params: Promise<{ sl
             <PropertyGallery
               title={condominium.name}
               images={condominium.images}
-              mainImageFallback="/placeholder.jpg"
-              propertyId={condominium._id}
-              propertySlug={condominium.slug}
-              source="galeria-condominio"
+              mainImageFallback="/images/prop1.jpg"
             />
           </div>
         </div>
@@ -186,7 +183,7 @@ export default async function CondominiumPage({ params }: { params: Promise<{ sl
           </div>
 
           <div className="lg:col-span-4 relative">
-            <div className="sticky top-32 z-30 flex flex-col gap-8">
+            <div className="sticky top-[100px] z-30 flex flex-col gap-8">
               <div className="bg-[#001629] text-white p-10 lg:p-12 shadow-[0_40px_80px_rgba(0,22,41,0.15)] relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 blur-[50px] pointer-events-none" />
 

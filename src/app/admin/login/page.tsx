@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-primary concrete-texture">
-      <div className="w-full max-w-md p-10 bg-white shadow-2xl rounded-sm animate-fade-in-up relative z-10">
+      <div className="w-full max-w-md p-10 bg-white shadow-2xl rounded-sm animate-rise relative z-10">
         <div className="text-center mb-10">
           <h1 className="text-3xl mb-2">Imóveis <span className="italic-serif">Capão Novo</span></h1>
           <p className="text-primary/60 text-sm font-sans uppercase tracking-[0.1em]">Painel Administrativo</p>

@@ -4,15 +4,27 @@
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-inter);
 
-  --color-primary: #001629;
-  --color-primary-container: #002B49;
-  --color-secondary: #8B6A1D;
+  /* paleta tirada da foto aérea: mar, céu, areia e latão */
+  --color-primary: #08202f;
+  --color-primary-container: #12384d;
+  --color-secondary: #8b6a1d;
   --color-secondary-fixed: #ffdea5;
-  --color-surface-container-low: #F8F9FA;
+  --color-accent: #8b6a1d;
+  --color-latao-claro: #d8b970;
+  --color-ceu: #b7d5e1;
+  --color-nevoa: #eef4f5;
+  --color-areia: #ddd0b6;
+  --color-texto: #47606d;
+  --color-linha: #d3dfe3;
+  --color-surface-container-low: #eef4f5;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-high: #e2e4e8;
   --color-surface-container-highest: #d1d4d9;
-  --color-outline-variant: rgba(0, 0, 0, 0.15);
+  --color-outline-variant: rgba(8, 32, 47, 0.15);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --spacing-12: 3rem;
   --spacing-16: 4rem;
@@ -21,19 +33,30 @@
 }
 
 @layer base {
-  :root {
-    --foreground-rgb: 0, 22, 41;
-    --background-rgb: 255, 255, 255;
+  html {
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    color: rgb(var(--foreground-rgb));
-    background: rgb(var(--background-rgb));
-    @apply font-sans antialiased;
+    @apply font-sans antialiased bg-white text-primary;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-primary;
+    text-wrap: balance;
+  }
+
+  a, button {
+    touch-action: manipulation;
+  }
+
+  button, select, summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   .italic-serif {
@@ -43,62 +66,91 @@
   .concrete-texture {
     position: relative;
   }
-
-  .concrete-texture::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("https://www.transparenttextures.com/patterns/concrete-wall.png");
-    opacity: 0.05;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .glassmorphism {
-    @apply backdrop-blur-[20px] bg-white/70;
-  }
 }
 
 @layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-solid { background: var(--color-primary); color: #fff; }
+  .btn-line { box-shadow: inset 0 0 0 1px currentColor; }
+  .btn-gold { background: var(--color-latao-claro); color: var(--color-primary); }
+  .btn-glass { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-solid:hover { background: var(--color-primary-container); }
+    .btn-line:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+    .btn-gold:hover { background: #e6cb8c; }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.18); }
+  }
+
+  /* usado pelo login do admin */
   .btn-primary {
-    @apply px-12 py-5 bg-secondary text-white font-sans text-xs font-bold uppercase tracking-[0.2em] rounded-[0.25rem] transition-all;
+    @apply px-12 py-5 bg-secondary text-white font-sans text-xs font-bold uppercase tracking-[0.2em] rounded-[0.25rem];
   }
 
-  .btn-primary:hover {
-    @apply bg-gradient-to-r from-secondary to-[#8B6A1D] -translate-y-1 shadow-lg;
+  .link-sublinhado {
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 1.5px solid var(--color-accent);
+    padding-bottom: 3px;
   }
 
-  .btn-secondary {
-    @apply px-12 py-5 border border-outline-variant text-primary font-sans text-xs font-bold uppercase tracking-[0.2em] rounded-[0.25rem] transition-all bg-transparent;
+  /* o título do início é escrito no céu: o topo da foto se funde ao fundo */
+  .foto-ceu {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 11%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 11%);
+    transform-origin: 50% 0;
   }
 
-  .btn-secondary:hover {
-    @apply bg-primary/5 -translate-y-1;
-  }
-
-  .btn-primary-outline {
-    @apply px-10 py-5 border-2 border-white text-white font-sans text-xs font-bold uppercase tracking-[0.2em] rounded-[0.25rem] transition-all bg-transparent;
-  }
-
-  .btn-primary-outline:hover {
-    @apply bg-white text-primary -translate-y-1;
+  .faixa-mar {
+    background: linear-gradient(90deg, #3d7d96 0%, #8fbccb 18%, var(--color-areia) 34%, #cbb98f 62%, #9aab7a 100%);
   }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes settle { from { transform: scale(1.07); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.96); } }
 
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@utility animate-fade-in { animation: fade-in 200ms ease both; }
+@utility animate-rise { animation: rise 700ms var(--ease-out) both; }
+@utility animate-rise-quick { animation: rise 260ms var(--ease-out) both; }
+@utility animate-settle { animation: settle 1400ms var(--ease-out) both; }
+@utility animate-pop { animation: pop 250ms var(--ease-out) both; }
 
-.animate-fade-in {
-  animation: fade-in 1.2s ease-out forwards;
-}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
 
-.animate-fade-in-up {
-  animation: fade-in-up 1s ease-out forwards;
+  .animate-settle { animation: none; }
+
+  .animate-rise, .animate-rise-quick, .animate-pop {
+    animation: fade-in 200ms ease both;
+    animation-delay: 0ms !important;
+  }
+
+  .btn:active { transform: none; }
+
+  .move-safe { transition-property: opacity, visibility, color, background-color !important; }
 }

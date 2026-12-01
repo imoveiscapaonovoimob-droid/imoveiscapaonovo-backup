@@ -4,12 +4,35 @@ import React, { useState, useEffect, Suspense } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { PROPERTY_CATEGORIES } from "@/constants/property-options";
+import { PROPERTY_CATEGORIES, PROPERTY_LOCATIONS } from "@/constants/property-options";
+
+const PANEL = "rounded-[20px] bg-white p-3 shadow-[0_18px_50px_-20px_rgba(8,32,47,0.35)]";
+
+function Field({ label, value, onChange, children }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="relative flex min-w-0 flex-col rounded-xl border-t border-linha px-4 py-2 first-of-type:border-t-0 focus-within:bg-nevoa md:border-t-0 md:border-l md:first-of-type:border-l-0">
+      <span className="text-[13px] text-texto">{label}</span>
+      <select
+        className="w-full appearance-none truncate bg-transparent py-0.5 pr-6 text-base font-semibold text-primary outline-none"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        {children}
+      </select>
+      <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-4 bottom-3 text-texto" />
+    </label>
+  );
+}
 
 const SearchBarContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  
+
   const [filters, setFilters] = useState({
     type: "all",
     priceRange: "all",
@@ -22,131 +45,66 @@ const SearchBarContent = () => {
       const min = searchParams.get("min");
       const max = searchParams.get("max");
       const local = searchParams.get("local") || "all";
-      
-      let priceRange = "all";
-      if (min && max) {
-        if (min === "0" && max === "400000") priceRange = "0-400000";
-        else if (min === "400000" && max === "800000") priceRange = "400000-800000";
-        else if (min === "800000" && max === "1500000") priceRange = "800000-1500000";
-        else if (min === "1500000" && max === "999999999") priceRange = "1500000-999999999";
-        else priceRange = `${min}-${max}`;
-      }
-      
+
+      const priceRange = min && max ? `${min}-${max}` : "all";
+
       setFilters({ type: tipo, priceRange, location: local });
     }
   }, [searchParams]);
 
-  const handleSearch = () => {
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
     const params = new URLSearchParams();
     if (filters.type !== "all") params.set("tipo", filters.type);
-    
+
     if (filters.priceRange !== "all") {
       const [min, max] = filters.priceRange.split("-");
       if (min) params.set("min", min);
       if (max) params.set("max", max);
     }
-    
+
     if (filters.location !== "all") params.set("local", filters.location);
 
     router.push(`/imoveis?${params.toString()}`);
   };
 
   return (
-    <div className="w-full bg-white/95 backdrop-blur-md shadow-2xl border-t border-white/20">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-8">
-        <h2 className="text-xl md:text-2xl font-serif font-bold text-primary mb-6 text-center">
-          Encontre seu imóvel ideal em Capão Novo
-        </h2>
+    <form onSubmit={handleSearch} className={`${PANEL} grid gap-1 md:grid-cols-[repeat(3,minmax(0,1fr))_auto]`}>
+      <h2 className="sr-only">Encontre seu imóvel ideal em Capão Novo</h2>
+      <Field label="Tipo" value={filters.type} onChange={(type) => setFilters({ ...filters, type })}>
+        <option value="all">Todos os tipos</option>
+        {PROPERTY_CATEGORIES.map((c) => (
+          <option key={c.value} value={c.value}>{c.label}</option>
+        ))}
+      </Field>
 
-        <div className="flex flex-col md:flex-row items-stretch md:items-end gap-4">
-          {/* Tipo */}
-          <div className="flex-1 min-w-0">
-            <span className="block text-left text-[9px] font-bold uppercase tracking-[0.3em] text-primary/50 mb-1.5">
-              O que você procura?
-            </span>
-            <div className="relative">
-              <select 
-                className="w-full appearance-none bg-surface-container-low border border-black/10 rounded px-4 py-3 md:py-2.5 text-sm text-primary focus:outline-none focus:border-secondary transition-colors cursor-pointer pr-8 font-sans"
-                value={filters.type}
-                onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-              >
-                <option value="all">Todos os tipos</option>
-                {PROPERTY_CATEGORIES.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 pointer-events-none" />
-            </div>
-          </div>
+      <Field label="Faixa de valor" value={filters.priceRange} onChange={(priceRange) => setFilters({ ...filters, priceRange })}>
+        <option value="all">Qualquer valor</option>
+        <option value="0-400000">Até R$ 400 mil</option>
+        <option value="400000-800000">R$ 400 a 800 mil</option>
+        <option value="800000-1500000">R$ 800 mil a 1,5 milhão</option>
+        <option value="1500000-999999999">Acima de R$ 1,5 milhão</option>
+      </Field>
 
-          {/* Faixa de Preço */}
-          <div className="flex-1 min-w-0">
-            <span className="block text-left text-[9px] font-bold uppercase tracking-[0.3em] text-primary/50 mb-1.5">
-              Faixa de Valor
-            </span>
-            <div className="relative">
-              <select 
-                className="w-full appearance-none bg-surface-container-low border border-black/10 rounded px-4 py-3 md:py-2.5 text-sm text-primary focus:outline-none focus:border-secondary transition-colors cursor-pointer pr-8 font-sans"
-                value={filters.priceRange}
-                onChange={(e) => setFilters({ ...filters, priceRange: e.target.value })}
-              >
-                <option value="all">Qualquer valor</option>
-                <option value="0-400000">Até R$ 400.000</option>
-                <option value="400000-800000">R$ 400k - R$ 800k</option>
-                <option value="800000-1500000">R$ 800k - R$ 1.5M</option>
-                <option value="1500000-999999999">Acima de R$ 1.5M</option>
-              </select>
-              <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 pointer-events-none" />
-            </div>
-          </div>
+      <Field label="Localização" value={filters.location} onChange={(location) => setFilters({ ...filters, location })}>
+        <option value="all">Toda a região</option>
+        {PROPERTY_LOCATIONS.map((l) => (
+          <option key={l} value={l}>{l}</option>
+        ))}
+      </Field>
 
-          {/* Localização */}
-          <div className="flex-1 min-w-0">
-            <span className="block text-left text-[9px] font-bold uppercase tracking-[0.3em] text-primary/50 mb-1.5">
-              Localização
-            </span>
-            <div className="relative">
-              <select 
-                className="w-full appearance-none bg-surface-container-low border border-black/10 rounded px-4 py-3 md:py-2.5 text-sm text-primary focus:outline-none focus:border-secondary transition-colors cursor-pointer pr-8 font-sans"
-                value={filters.location}
-                onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-              >
-                <option value="all">Toda a cidade</option>
-                <option value="Capão Novo">Capão Novo (Geral)</option>
-                <option value="Posto 4">Posto 4</option>
-                <option value="Posto 5">Posto 5</option>
-                <option value="Village">Village</option>
-                <option value="Capão da Canoa">Capão da Canoa</option>
-              </select>
-              <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Search Button */}
-          <button 
-            onClick={handleSearch}
-            className="flex items-center justify-center gap-2 px-8 py-3 md:py-2.5 bg-secondary text-white text-xs font-bold uppercase tracking-widest rounded hover:bg-secondary/90 transition-all duration-300 w-full md:w-auto mt-2 md:mt-0 cursor-pointer min-w-fit shadow-lg shadow-secondary/20"
-          >
-            <Search size={15} />
-            Buscar Agora
-          </button>
-        </div>
-
-        <p className="text-[10px] md:text-xs text-secondary font-bold uppercase tracking-[0.15em] mt-6 text-center">
-          👉 Filtre por tipo, localização e faixa de valor.
-        </p>
-      </div>
-    </div>
+      <button type="submit" className="btn btn-gold mt-2 !min-h-[56px] !rounded-xl !px-9 md:mt-0 md:ml-2">
+        <Search size={17} aria-hidden="true" />
+        Buscar
+      </button>
+    </form>
   );
 };
 
 export const SearchBar = () => {
   return (
-    <Suspense fallback={<div className="w-full h-32 bg-white/95 backdrop-blur-md shadow-2xl border-t border-white/20"></div>}>
+    <Suspense fallback={<div className={`${PANEL} h-[84px]`} />}>
       <SearchBarContent />
     </Suspense>
   );
 };
-

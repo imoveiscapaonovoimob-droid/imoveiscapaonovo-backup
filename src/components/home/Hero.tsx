@@ -1,71 +1,47 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SearchBar } from "./SearchBar";
+import { WHATSAPP_MESSAGES } from "@/lib/constants";
 
-export const Hero = () => {
+export const Hero = ({ total }: { total: number }) => {
   return (
-    <section className="relative w-full overflow-hidden bg-primary">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/hero.webp"
-          alt="Casa à venda em Capão Novo com pátio e churrasqueira"
-          fill
-          className="object-cover opacity-50"
-          sizes="(max-width: 768px) 100vw, 100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-primary/90" />
-      </div>
-
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10 pt-32 sm:pt-40 lg:pt-44 pb-0 flex flex-col items-center text-center">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white font-bold leading-tight mb-8 md:mb-10 tracking-tight max-w-5xl">
-          Imóveis à Venda em <em className="italic font-normal text-secondary">Capão Novo RS</em>
-        </h1>
-
-        <div className="max-w-4xl mb-12">
-          <p className="text-lg md:text-xl text-white/90 font-sans leading-relaxed">
-            Casas, apartamentos e terrenos selecionados em Capão Novo. Encontre oportunidades reais para morar, investir ou veranear no litoral.
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center gap-8">
-          <div className="flex flex-col items-center gap-4">
-            <Link
-              href="/imoveis-capao-novo"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-secondary text-white text-xs font-bold uppercase tracking-[0.2em] rounded transition-all duration-300 hover:bg-secondary/90 hover:-translate-y-0.5 shadow-xl cursor-pointer group"
-            >
-              Ver imóveis disponíveis agora
-              <ArrowRight size={18} className="transform transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <p className="text-[10px] md:text-xs text-secondary font-bold uppercase tracking-[0.15em]">
-              👉 Descubra as melhores oportunidades hoje
+    <>
+      <section className="relative bg-ceu pt-[76px]">
+        <div className="wrap relative z-10 grid items-end gap-4 pt-[clamp(28px,5vw,60px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-8">
+          <h1 className="animate-rise text-[clamp(44px,5.5vw,76px)] font-normal leading-none">
+            Imóveis à Venda <em className="block">em Capão Novo RS</em>
+          </h1>
+          <div className="animate-rise" style={{ animationDelay: "110ms" }}>
+            <p className="mb-5 max-w-[38ch] text-base md:text-lg">
+              Casas, apartamentos e terrenos selecionados em Capão Novo para morar, investir ou veranear no litoral.
             </p>
-          </div>
-
-          {/* Quick Links / Featured Segments */}
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-14 md:mb-20">
-            <Link href="/terrenos" className="text-[9px] md:text-[10px] font-sans font-bold text-white/60 hover:text-secondary uppercase tracking-[0.3em] transition-colors border-b border-white/10 hover:border-secondary pb-1">
-              Terrenos & Condomínios
-            </Link>
-            <Link href="/posto-5" className="text-[9px] md:text-[10px] font-sans font-bold text-white/60 hover:text-secondary uppercase tracking-[0.3em] transition-colors border-b border-white/10 hover:border-secondary pb-1">
-              Oportunidades Posto 5
-            </Link>
-            <Link href="/sobre" className="text-[9px] md:text-[10px] font-sans font-bold text-white/60 hover:text-secondary uppercase tracking-[0.3em] transition-colors border-b border-white/10 hover:border-secondary pb-1">
-              Curadoria de Confiança
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/imoveis-capao-novo" className="btn btn-solid">
+                {total > 0 ? `Ver os ${total} imóveis` : "Ver imóveis disponíveis"}
+              </Link>
+              <a href={WHATSAPP_MESSAGES.geral} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                Falar com o corretor
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Search Bar — overlapping hero bottom */}
-      <div className="relative z-20">
+        <div className="relative -mt-2 h-[clamp(340px,62vh,700px)] overflow-hidden">
+          <Image
+            src="/hero.webp"
+            alt="Vista aérea de Capão Novo: casas, lagoas e o mar ao fundo"
+            fill
+            priority
+            sizes="100vw"
+            className="foto-ceu animate-settle object-cover object-top"
+          />
+        </div>
+      </section>
+
+      <div className="wrap relative z-20 -mt-11">
         <SearchBar />
       </div>
-
-    </section>
+    </>
   );
 };

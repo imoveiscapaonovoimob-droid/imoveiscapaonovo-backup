@@ -2,122 +2,121 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
-import { TopBar } from "./TopBar";
+import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Imóveis", href: "/imoveis-capao-novo" },
   { label: "Casas", href: "/casas-capao-novo" },
   { label: "Apartamentos", href: "/apartamentos-capao-novo" },
-  { label: "Condomínios Fechados", href: "/imoveis-condominios" },
-  { label: "Condomínios Residenciais", href: "/condominios" },
+  { label: "Condomínios fechados", href: "/imoveis-condominios" },
+  { label: "Condomínios residenciais", href: "/condominios" },
   { label: "Blog", href: "/blog" },
 ];
 
 export const Header = () => {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // transparente só no topo do início, onde o fundo é o céu da foto
+  const solid = pathname !== "/" || scrolled || menuOpen;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Bar — only visible when not scrolled */}
-      <div
-        className={`transition-all duration-500 overflow-hidden ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
-        }`}
-      >
-        <TopBar />
-      </div>
+  useEffect(() => setMenuOpen(false), [pathname]);
 
-      {/* Main Header */}
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const bar = "mx-auto block h-[1.5px] w-[22px] bg-current transition-transform duration-200 ease-out move-safe";
+
+  return (
+    <>
       <header
-        className={`transition-all duration-500 ${
-          scrolled
-            ? "bg-white shadow-sm border-b border-black/5"
-            : "bg-transparent"
-        }`}
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 text-primary transition-[background-color,box-shadow] duration-200",
+          solid && "bg-white shadow-[0_1px_0_var(--color-linha)]",
+        )}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
-          <Link href="/" className="flex flex-col leading-none">
-            <span
-              className={`text-xl font-serif tracking-tight transition-colors duration-300 ${
-                scrolled ? "text-primary" : "text-white"
-              }`}
-            >
-              Imóveis
-            </span>
-            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.3em] text-secondary">
-              Capão Novo
-            </span>
+        <div className="wrap flex h-[76px] items-center justify-between gap-6">
+          <Link href="/" className="flex shrink-0 flex-col leading-none">
+            <span className="font-serif text-2xl">Imóveis</span>
+            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b500f]">Capão Novo</span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Principal" className="hidden items-center gap-6 text-sm font-medium min-[1180px]:flex">
             {NAV_LINKS.map((link) => (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                className={`text-[10px] font-sans font-bold uppercase tracking-[0.25em] transition-colors duration-300 hover:text-secondary ${
-                  scrolled ? "text-primary/60" : "text-white/70"
-                }`}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="whitespace-nowrap py-2 transition-colors duration-150 hover:text-secondary aria-[current=page]:text-secondary"
               >
                 {link.label}
               </Link>
             ))}
-            <a
-              href={WHATSAPP_MESSAGES.geral}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-4 px-6 py-2.5 bg-secondary text-white text-[10px] font-bold uppercase tracking-widest rounded hover:bg-secondary/90 transition-all duration-300 cursor-pointer"
-            >
-              Fale Conosco
-            </a>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className={`md:hidden p-2 transition-colors duration-300 cursor-pointer ${
-              scrolled ? "text-primary" : "text-white"
-            }`}
-            aria-label="Menu"
+          <a
+            href={WHATSAPP_MESSAGES.geral}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-solid !hidden shrink-0 min-[1180px]:!inline-flex"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            Falar no WhatsApp
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="menu-movel"
+            aria-label="Menu"
+            className="flex h-11 w-11 flex-col justify-center gap-[5px] rounded-full min-[1180px]:hidden"
+          >
+            <span className={cn(bar, menuOpen && "translate-y-[3.25px] rotate-45")} />
+            <span className={cn(bar, menuOpen && "-translate-y-[3.25px] -rotate-45")} />
           </button>
         </div>
-
-        {/* Mobile Dropdown */}
-        {menuOpen && (
-          <div className="md:hidden bg-white border-t border-black/5 shadow-lg px-6 py-6 flex flex-col gap-5">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-[10px] font-sans font-bold uppercase tracking-[0.25em] text-primary/60 hover:text-secondary transition-colors duration-300"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <a
-              href={WHATSAPP_MESSAGES.geral}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full text-center px-6 py-3 bg-secondary text-white text-[10px] font-bold uppercase tracking-widest rounded transition-all duration-300 cursor-pointer"
-            >
-              Fale Conosco
-            </a>
-          </div>
-        )}
       </header>
-    </div>
+
+      <nav
+        id="menu-movel"
+        aria-label="Menu"
+        className={cn(
+          "fixed inset-x-0 bottom-0 top-[76px] z-[210] flex flex-col overflow-y-auto overscroll-contain bg-white pt-3 pb-10 text-primary min-[1180px]:hidden",
+          "px-[clamp(20px,5vw,64px)] transition-[opacity,translate,visibility] duration-[250ms] ease-drawer move-safe",
+          menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0",
+        )}
+      >
+        {NAV_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={() => setMenuOpen(false)}
+            className="border-b border-linha py-3.5 font-serif text-[26px] active:text-secondary"
+          >
+            {link.label}
+          </Link>
+        ))}
+        <a href={WHATSAPP_MESSAGES.geral} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-6 shrink-0">
+          Falar no WhatsApp
+        </a>
+      </nav>
+    </>
   );
 };
