@@ -12,6 +12,7 @@ import { MarketStats } from "@/components/home/MarketStats";
 import { ComparisonTable } from "@/components/home/ComparisonTable";
 import { InvestmentInsights } from "@/components/home/InvestmentInsights";
 import { SEOBlock } from "@/components/home/SEOBlock";
+import { BarraNorteBanner } from "@/components/home/BarraNorteBanner";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <Header />
       <Hero />
       <PropertyGrid />
+      <BarraNorteBanner />
       <MarketStats />
       <ProfileSearch />
       <SEOBlock />
