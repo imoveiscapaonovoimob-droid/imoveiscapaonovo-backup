@@ -166,7 +166,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
         <div className="order-1 flex items-center justify-between gap-4 py-2 md:mb-2">
           <Link href="/imoveis" className="flex items-center gap-2 py-2 text-sm whitespace-nowrap text-texto transition-colors hover:text-primary">
             <ArrowLeft size={16} aria-hidden="true" />
-            Voltar aos imóveis
+            <span>Voltar<span className="hidden sm:inline"> aos imóveis</span></span>
           </Link>
           <PropertyShareActions
             title={property.title}
