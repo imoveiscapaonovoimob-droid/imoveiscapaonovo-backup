@@ -5,13 +5,14 @@ import { MapPin, Waves, Utensils, Trees, ShoppingBag, Car } from "lucide-react";
 import type { Metadata } from "next";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
 import { ShareButtons } from "@/components/shared/ShareButtons";
+import { BARRA_NORTE } from "@/lib/barra-norte";
 
 export const metadata: Metadata = {
   title: "Guia Capão Novo | Imóveis Capão Novo",
   description: "Conheça tudo sobre Capão Novo, RS. Praias, restaurantes, pontos turísticos e porque esta cidade é o melhor lugar para viver e investir no litoral gaúcho.",
 };
 
-const FAQ_ITEMS = [
+const FAQ_ITEMS: { question: string; answer: string; link?: { text: string; href: string } }[] = [
   {
     question: "Dá para comprar uma casa com 100 mil reais em Capão Novo?",
     answer: "Uma casa pronta com esse valor é difícil de encontrar hoje em Capão Novo — o portfólio atual da região começa por volta de R$ 320.000 para apartamentos e sobrados mais compactos. Com R$ 100 mil, a opção mais realista costuma ser um terreno menor, mais afastado da praia, ou entrada financiada de um imóvel de maior valor.",
@@ -35,6 +36,11 @@ const FAQ_ITEMS = [
   {
     question: "A Imóveis Capão Novo aceita permuta de imóveis?",
     answer: "Sim. Trabalhamos com permuta (troca de imóveis), com ou sem valor complementar (torna), conforme a negociação entre as partes.",
+  },
+  {
+    question: "O que é o Barra Norte, em Capão da Canoa?",
+    answer: "É um bairro planejado da DeMello Incorporações na entrada norte de Capão da Canoa, entre a Estrada do Mar e a Avenida Paraguassu, a cerca de 900 metros da praia. O primeiro condomínio é o Oceano Barra Norte, com 422 lotes a partir de 300 m². O empreendimento está em pré-lançamento e as vendas ainda não estão liberadas; dá para entrar na lista VIP pelo site de vendas do Barra Norte.",
+    link: { text: "site de vendas do Barra Norte", href: BARRA_NORTE.home },
   },
 ];
 
@@ -154,7 +160,17 @@ export default function GuiaPage() {
             {FAQ_ITEMS.map((item) => (
               <div key={item.question} className="border-b border-black/5 pb-8">
                 <h3 className="text-lg font-serif text-primary mb-3">{item.question}</h3>
-                <p className="text-primary/60 text-sm font-sans leading-relaxed">{item.answer}</p>
+                <p className="text-primary/60 text-sm font-sans leading-relaxed">
+                  {item.link ? (
+                    <>
+                      {item.answer.split(item.link.text)[0]}
+                      <a href={item.link.href} className="text-secondary underline underline-offset-4">{item.link.text}</a>
+                      {item.answer.split(item.link.text)[1]}
+                    </>
+                  ) : (
+                    item.answer
+                  )}
+                </p>
               </div>
             ))}
           </div>

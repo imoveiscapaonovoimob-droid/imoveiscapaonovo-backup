@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Apartamentos", href: "/apartamentos-capao-novo" },
   { label: "Condomínios fechados", href: "/imoveis-condominios" },
   { label: "Condomínios residenciais", href: "/condominios" },
+  { label: "Barra Norte", href: "/barra-norte" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -58,7 +59,7 @@ export const Header = () => {
             <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b500f]">Capão Novo</span>
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-6 text-sm font-medium min-[1180px]:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-5 text-sm font-medium min-[1240px]:flex">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -75,7 +76,7 @@ export const Header = () => {
             href={WHATSAPP_MESSAGES.geral}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-solid !hidden shrink-0 min-[1180px]:!inline-flex"
+            className="btn btn-solid !hidden shrink-0 min-[1240px]:!inline-flex"
           >
             Falar no WhatsApp
           </a>
@@ -86,7 +87,7 @@ export const Header = () => {
             aria-expanded={menuOpen}
             aria-controls="menu-movel"
             aria-label="Menu"
-            className="flex h-11 w-11 flex-col justify-center gap-[5px] rounded-full min-[1180px]:hidden"
+            className="flex h-11 w-11 flex-col justify-center gap-[5px] rounded-full min-[1240px]:hidden"
           >
             <span className={cn(bar, menuOpen && "translate-y-[3.25px] rotate-45")} />
             <span className={cn(bar, menuOpen && "-translate-y-[3.25px] -rotate-45")} />
@@ -98,7 +99,7 @@ export const Header = () => {
         id="menu-movel"
         aria-label="Menu"
         className={cn(
-          "fixed inset-x-0 bottom-0 top-[76px] z-[210] flex flex-col overflow-y-auto overscroll-contain bg-white pt-3 pb-10 text-primary min-[1180px]:hidden",
+          "fixed inset-x-0 bottom-0 top-[76px] z-[210] flex flex-col overflow-y-auto overscroll-contain bg-white pt-3 pb-10 text-primary min-[1240px]:hidden",
           "px-[clamp(20px,5vw,64px)] transition-[opacity,translate,visibility] duration-[250ms] ease-drawer move-safe",
           menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0",
         )}

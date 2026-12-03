@@ -13,6 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog',
     '/blog/investir-capao-da-canoa',
     '/blog/melhores-imoveis-frente-mar-2026',
+    '/blog/barra-norte-capao-da-canoa',
+    '/barra-norte',
     '/casas-capao-novo',
     '/apartamentos-capao-novo',
     '/sobrados-capao-novo',

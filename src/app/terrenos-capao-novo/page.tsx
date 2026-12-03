@@ -4,6 +4,7 @@ import { PropertyGrid } from "@/components/home/PropertyGrid";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { LandPlot, HardHat, TrendingUp, ShieldCheck } from "lucide-react";
+import { BARRA_NORTE } from "@/lib/barra-norte";
 
 export const metadata: Metadata = {
   title: "Terrenos em Capão Novo | Lotes e Áreas para Construir no Litoral",
@@ -92,6 +93,20 @@ export default function Page() {
           <p className="text-secondary/60 text-sm italic">Atualizado hoje</p>
         </div>
         <PropertyGrid />
+      </section>
+
+      {/* Barra Norte */}
+      <section className="wrap py-12">
+        <div className="flex flex-col items-start gap-5 rounded-2xl border border-linha bg-nevoa p-7 md:flex-row md:items-center md:justify-between md:p-10">
+          <div>
+            <h2 className="mb-2 text-2xl md:text-3xl">Procurando lote em condomínio fechado?</h2>
+            <p className="max-w-[62ch] text-texto">
+              O Oceano Barra Norte, primeiro condomínio do novo bairro planejado de Capão da Canoa, terá 422 lotes a partir
+              de 300 m², com parcelamento direto. Está em pré-lançamento, com lista VIP aberta.
+            </p>
+          </div>
+          <a href={BARRA_NORTE.home} className="btn btn-solid shrink-0">Conhecer o Barra Norte</a>
+        </div>
       </section>
 
       {/* Buying Guide Section (SEO Content) */}

@@ -22,6 +22,7 @@ const COLUMNS = [
       { label: "Costa Serena", href: "/imoveis-costa-serena" },
       { label: "Velas da Marina", href: "/imoveis-velas-da-marina" },
       { label: "Terrasul", href: "/imoveis-terrasul" },
+      { label: "Barra Norte", href: "/barra-norte" },
     ],
   },
   {

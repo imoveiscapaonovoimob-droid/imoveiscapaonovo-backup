@@ -1,9 +1,22 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TrendingUp, PenTool } from "lucide-react";
+import { TrendingUp, PenTool, Building2 } from "lucide-react";
+import { BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
+import { cn } from "@/lib/utils";
 
 const ARTICLES = [
+  {
+    category: "Lançamentos · Análise",
+    title: "Barra Norte em Capão da Canoa: o novo bairro planejado visto por um corretor",
+    excerpt: "O primeiro bairro planejado de Capão da Canoa, analisado por quem vende imóveis no litoral norte todos os dias.",
+    image: BARRA_NORTE_IMAGE.desktop,
+    mobileImage: BARRA_NORTE_IMAGE.mobile,
+    alt: BARRA_NORTE_IMAGE.alt,
+    icon: <Building2 size={14} />,
+    href: "/blog/barra-norte-capao-da-canoa",
+    featured: true,
+  },
   {
     category: "Estratégia",
     title: "Por que investir em Capão da Canoa agora?",
@@ -38,16 +51,28 @@ export const Blog = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-20 lg:gap-32">
           {ARTICLES.map((article, idx) => (
-            <Link key={idx} href={article.href} className="flex flex-col group cursor-pointer">
+            <Link key={idx} href={article.href} className={cn("flex flex-col group cursor-pointer", article.featured && "md:col-span-2")}>
               <article className="flex flex-col flex-grow">
-                <div className="aspect-[16/10] overflow-hidden mb-6 sm:mb-12 bg-surface-container-low transition-all duration-700 group-hover:shadow-[0_40px_80px_-15px_rgba(0,22,41,0.1)]">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    width={800}
-                    height={500}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
-                  />
+                <div className={cn(
+                  "overflow-hidden mb-6 sm:mb-12 bg-surface-container-low transition-all duration-700 group-hover:shadow-[0_40px_80px_-15px_rgba(0,22,41,0.1)]",
+                  // o destaque mostra a arte inteira: quadrada no celular, faixa no computador
+                  article.featured ? "aspect-square md:aspect-[4/1]" : "aspect-[16/10]",
+                )}>
+                  {article.mobileImage ? (
+                    <picture>
+                      <source media="(max-width: 767px)" srcSet={article.mobileImage} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={article.image} alt={article.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" />
+                    </picture>
+                  ) : (
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      width={800}
+                      height={500}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                    />
+                  )}
                 </div>
                 <div className="flex flex-col flex-grow">
                   <div className="flex items-center gap-4 mb-3 sm:mb-6">
