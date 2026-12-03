@@ -2,15 +2,17 @@ import React from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/home/Footer";
 import { MapPin, Waves, Utensils, Trees, ShoppingBag, Car } from "lucide-react";
-import type { Metadata } from "next";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
 import { ShareButtons } from "@/components/shared/ShareButtons";
 import { BARRA_NORTE } from "@/lib/barra-norte";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Guia Capão Novo | Imóveis Capão Novo",
-  description: "Conheça tudo sobre Capão Novo, RS. Praias, restaurantes, pontos turísticos e porque esta cidade é o melhor lugar para viver e investir no litoral gaúcho.",
-};
+export const metadata = pageMetadata({
+  path: "/guia",
+  title: "Guia de Capão Novo, RS | Imóveis Capão Novo",
+  description: "Guia de Capão Novo (RS): praia, comércio, pontos turísticos e respostas para quem pensa em morar ou investir no litoral gaúcho.",
+});
 
 const FAQ_ITEMS: { question: string; answer: string; link?: { text: string; href: string } }[] = [
   {
@@ -103,6 +105,7 @@ export default function GuiaPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <BreadcrumbJsonLd items={[{ name: "Guia de Capão Novo", path: "/guia" }]} />
       <Header />
 
       {/* Hero */}
@@ -183,7 +186,7 @@ export default function GuiaPage() {
           <ShareButtons
             title="Guia Capão Novo | Tudo sobre o Litoral Norte Gaúcho"
             description="Praias, restaurantes, pontos turísticos e por que Capão Novo é o melhor lugar para viver e investir no litoral gaúcho."
-            url="https://imoveiscapaonovo.com.br/guia"
+            url="https://www.imoveiscapaonovo.com.br/guia"
           />
         </div>
       </section>

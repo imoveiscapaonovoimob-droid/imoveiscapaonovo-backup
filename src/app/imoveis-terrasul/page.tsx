@@ -1,17 +1,20 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { PropertyGrid } from "@/components/home/PropertyGrid";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Imóveis Terrasul | Condomínio Fechado Capão Novo",
-  description: "Tranquilidade e segurança para sua família nos exclusivos imóveis e lotes do condomínio Terrasul.",
-};
+export const metadata = pageMetadata({
+  path: "/imoveis-terrasul",
+  title: "Imóveis à Venda no Terrasul | Imóveis Capão Novo",
+  description: "Casas e lotes no condomínio Terrasul e região, em Capão Novo (RS). Fale com o corretor para saber o que está disponível no litoral norte.",
+});
 
 export default function Page() {
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Terrasul", path: "/imoveis-terrasul" }]} />
       <Header />
       <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">

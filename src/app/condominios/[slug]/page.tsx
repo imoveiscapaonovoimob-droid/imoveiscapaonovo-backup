@@ -10,8 +10,9 @@ import { Footer } from '@/components/home/Footer';
 import { CheckCircle2, MapPin, ArrowLeft, MessageSquare, Building2, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { WHATSAPP_URL } from '@/lib/constants';
+import { truncate } from '@/lib/seo';
 
-const BASE_URL = 'https://imoveiscapaonovo.com.br';
+const BASE_URL = 'https://www.imoveiscapaonovo.com.br';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const condominium = result.condominium;
   const mainImage = condominium.images?.find((i: any) => i.isMain)?.url || condominium.images?.[0]?.url;
-  const description = condominium.description?.slice(0, 160)
+  const description = truncate(condominium.description || '', 160)
     || `Conheça o condomínio ${condominium.name} em ${condominium.location}. Fale com a Imóveis Capão Novo.`;
   const url = `${BASE_URL}/condominios/${condominium.slug}`;
 

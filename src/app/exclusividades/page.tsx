@@ -4,13 +4,16 @@ import { Footer } from "@/components/home/Footer";
 import { PROPERTIES } from "@/data/properties";
 import { PropertyCard } from "@/components/home/PropertyCard";
 import { Lock } from "lucide-react";
-import type { Metadata } from "next";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/exclusividades",
   title: "Exclusividades | Imóveis Capão Novo",
-  description: "Imóveis exclusivos com representação única de Imóveis Capão Novo. Oportunidades únicas no litoral gaúcho disponíveis apenas para nossos clientes.",
-};
+  description: "Imóveis exclusivos da Imóveis Capão Novo no litoral gaúcho.",
+  // Mostra imóveis de exemplo (src/data/properties.ts): fora do Google até ter anúncios reais.
+  noindex: true,
+});
 
 // Filter only "featured" or first 4 properties as exclusivities
 const EXCLUSIVOS = PROPERTIES.slice(0, 4);

@@ -1,17 +1,20 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { PropertyGrid } from "@/components/home/PropertyGrid";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Imóveis Capão Novo Posto 4 | Alto Padrão",
-  description: "Busque imóveis na melhor localização: Capão Novo Posto 4. Segurança, comodidade e requinte.",
-};
+export const metadata = pageMetadata({
+  path: "/imoveis-capao-novo-posto-4",
+  title: "Imóveis à Venda no Posto 4, Capão Novo | Imóveis Capão Novo",
+  description: "Imóveis à venda no Posto 4 e em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende na região.",
+});
 
 export default function Page() {
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Posto 4", path: "/imoveis-capao-novo-posto-4" }]} />
       <Header />
       <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">

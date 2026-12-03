@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Imóveis Capão Novo | Encontre seu Imóvel Ideal",
-  description: "As melhores oportunidades em Imóveis Capão Novo. Casas, apartamentos e terrenos com curadoria exclusiva e alto padrão.",
-};
+export const metadata = pageMetadata({
+  path: "/imoveis-capao-novo",
+  title: "Imóveis à Venda em Capão Novo, RS | Imóveis Capão Novo",
+  description: "Casas, apartamentos, sobrados e terrenos à venda em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale direto com o corretor.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({});
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Imóveis em Capão Novo", path: "/imoveis-capao-novo" }]} />
       <Header />
       <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">

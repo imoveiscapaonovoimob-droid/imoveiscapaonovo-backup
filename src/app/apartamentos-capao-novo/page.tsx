@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Apartamentos Capão da Canoa Capão Novo",
-  description: "Encontre os melhores apartamentos em Capão Novo, Capão da Canoa. Mobiliados, vista para o mar e mais.",
-};
+export const metadata = pageMetadata({
+  path: "/apartamentos-capao-novo",
+  title: "Apartamentos à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Apartamentos e JKs à venda em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale direto com o corretor Lenine Kerber pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: ["apartamento", "jk"] });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Apartamentos", path: "/apartamentos-capao-novo" }]} />
       <Header />
       
       {/* HEADER SEO */}

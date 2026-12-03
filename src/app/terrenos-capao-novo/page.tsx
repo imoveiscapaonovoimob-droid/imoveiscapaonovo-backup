@@ -1,16 +1,18 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { PropertyGrid } from "@/components/home/PropertyGrid";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { LandPlot, HardHat, TrendingUp, ShieldCheck } from "lucide-react";
 import { BARRA_NORTE } from "@/lib/barra-norte";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Terrenos em Capão Novo | Lotes e Áreas para Construir no Litoral",
-  description: "Encontre o terreno ideal em Capão Novo e condomínios de luxo. Lotes com escritura, viabilidade de construção e alta valorização no litoral norte gaúcho.",
+export const metadata = pageMetadata({
+  path: "/terrenos-capao-novo",
+  title: "Terrenos à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Terrenos e lotes à venda em Capão Novo, Capão da Canoa (RS), para construir ou investir no litoral. Veja preços e fale com o corretor.",
   keywords: ["terrenos capão novo", "lotes capão novo", "terrenos em condomínio fechado litoral", "comprar terreno litoral rs"],
-};
+});
 
 export default function Page() {
   const faqItems = [
@@ -30,6 +32,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-surface">
+      <BreadcrumbJsonLd items={[{ name: "Terrenos", path: "/terrenos-capao-novo" }]} />
       <Header />
       
       {/* Editorial Header Section */}

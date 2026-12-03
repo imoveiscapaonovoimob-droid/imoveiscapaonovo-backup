@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Apartamentos Duplex em Capão Novo | Vista e Muito Conforto",
-  description: "Encontre os melhores apartamentos duplex à venda em Capão Novo. Exclusividade, vistas incríveis e opções prontas para investir.",
-};
+export const metadata = pageMetadata({
+  path: "/duplex-capao-novo",
+  title: "Duplex à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Apartamentos duplex à venda em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale direto com o corretor Lenine Kerber pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "duplex" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Duplex", path: "/duplex-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

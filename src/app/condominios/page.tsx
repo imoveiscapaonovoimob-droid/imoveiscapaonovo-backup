@@ -1,21 +1,23 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { getPublishedCondominiums } from "@/lib/actions/condominium.actions";
 import { CondominiumCard } from "@/components/condominios/CondominiumCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Condomínios Residenciais em Capão Novo | Imóveis Capão Novo",
-  description: "Conheça os principais condomínios residenciais de Capão Novo e Capão da Canoa — segurança, lazer e infraestrutura completa no litoral norte gaúcho.",
-  alternates: { canonical: "https://imoveiscapaonovo.com.br/condominios" },
-};
+export const metadata = pageMetadata({
+  path: "/condominios",
+  title: "Condomínios em Capão Novo e Capão da Canoa",
+  description: "Conheça os condomínios residenciais de Capão Novo e Capão da Canoa, com lazer e infraestrutura no litoral norte gaúcho.",
+});
 
 export default async function Page() {
   const { condominiums } = await getPublishedCondominiums();
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Condomínios", path: "/condominios" }]} />
       <Header />
       <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">

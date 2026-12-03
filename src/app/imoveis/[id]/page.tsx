@@ -12,8 +12,24 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/home/Footer';
 import { WHATSAPP_URL } from '@/lib/constants';
 import { seaDistance } from '@/lib/distance';
+import { propertyDescription, propertyTitle, SITE_URL } from '@/lib/seo';
+import { BreadcrumbJsonLd } from '@/components/shared/Breadcrumbs';
 
-const BASE_URL = 'https://imoveiscapaonovo.com.br';
+/** Página de categoria e tipo schema.org de cada categoria de imóvel */
+const CATEGORIES: Record<string, { path: string; label: string; schema: string }> = {
+  casa: { path: '/casas-capao-novo', label: 'Casas', schema: 'House' },
+  sobrado: { path: '/sobrados-capao-novo', label: 'Sobrados', schema: 'House' },
+  vivenda: { path: '/vivendas-capao-novo', label: 'Vivendas', schema: 'House' },
+  apartamento: { path: '/apartamentos-capao-novo', label: 'Apartamentos', schema: 'Apartment' },
+  duplex: { path: '/duplex-capao-novo', label: 'Duplex', schema: 'Apartment' },
+  studio: { path: '/studios-capao-novo', label: 'Studios', schema: 'Apartment' },
+  jk: { path: '/jks-capao-novo', label: 'JKs', schema: 'Apartment' },
+  terreno: { path: '/terrenos-capao-novo', label: 'Terrenos', schema: 'Place' },
+  condominio: { path: '/imoveis-condominios', label: 'Imóveis em condomínio', schema: 'Accommodation' },
+};
+const ALL_PROPERTIES = { path: '/imoveis-capao-novo', label: 'Imóveis', schema: 'Accommodation' };
+const categoryOf = (category?: string) => CATEGORIES[category?.toLowerCase() ?? ''] ?? ALL_PROPERTIES;
+
 /** Limite da régua de distância do mar, em metros */
 const SCALE_METERS = 500;
 
@@ -33,11 +49,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const priceFormatted = formatCurrency(property.price);
   const location = property.location || property.address || 'Capão Novo';
   const mainImage = property.images?.find((i: any) => i.isMain)?.url || property.images?.[0]?.url;
-  const description = `${property.title} em ${location}. ${priceFormatted}${property.features?.bedrooms ? ` · ${property.features.bedrooms} dorm.` : ''}${property.features?.area ? ` · ${property.features.area}m²` : ''}. Fale com a Imóveis Capão Novo.`;
-  const url = `${BASE_URL}/imoveis/${property.slug}`;
+  const description = propertyDescription({
+    title: property.title,
+    location,
+    price: priceFormatted,
+    bedrooms: property.features?.bedrooms,
+    area: property.features?.area,
+  });
+  const url = `${SITE_URL}/imoveis/${property.slug}`;
 
   return {
-    title: `${property.title} | ${priceFormatted} | Imóveis Capão Novo`,
+    title: propertyTitle(property.title, priceFormatted),
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -134,6 +156,18 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   const visitUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Gostaria de agendar uma visita exclusiva para o imóvel: ${property.title}. Poderiam me dar mais informações?`)}`;
   const doubtUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(`Olá! Tenho interesse no imóvel que encontrei no site: ${property.title}.`)}`;
 
+  const category = categoryOf(property.category);
+  const isBuilt = category.schema !== 'Place';
+  const accommodation = {
+    '@type': category.schema,
+    name: property.title,
+    ...(isBuilt && f.bedrooms > 0 && { numberOfBedrooms: f.bedrooms }),
+    ...(isBuilt && f.bathrooms > 0 && { numberOfBathroomsTotal: f.bathrooms }),
+    ...(isBuilt && f.area > 0 && { floorSize: { '@type': 'QuantitativeValue', value: f.area, unitCode: 'MTK' } }),
+    // Só a cidade: rua e número podem estar ocultos no anúncio
+    address: { '@type': 'PostalAddress', addressLocality: 'Capão da Canoa', addressRegion: 'RS', addressCountry: 'BR' },
+  };
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -143,7 +177,8 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
     category: property.category,
     offers: {
       '@type': 'Offer',
-      url: `${BASE_URL}/imoveis/${property.slug}`,
+      url: `${SITE_URL}/imoveis/${property.slug}`,
+      itemOffered: accommodation,
       priceCurrency: 'BRL',
       price: property.price,
       availability: 'https://schema.org/InStock',
@@ -159,6 +194,12 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: category.label, path: category.path },
+          { name: property.title, path: `/imoveis/${property.slug}` },
+        ]}
       />
       <Header />
 
@@ -273,6 +314,12 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
               <VideoEmbed youtubeUrl={property.youtubeId} instagramUrl={property.instagramUrl} title={property.title} />
             </section>
           )}
+
+          <section>
+            <Link href={category.path} className="link-sublinhado">
+              Ver mais {category.label === 'JKs' ? 'JKs' : category.label.toLowerCase()} à venda
+            </Link>
+          </section>
         </div>
 
         <aside className="rounded-[18px] bg-primary p-7 text-white lg:sticky lg:top-[100px]">

@@ -9,6 +9,13 @@ import { Broker } from "@/components/home/Broker";
 import { LocalGuide } from "@/components/home/LocalGuide";
 import { Footer } from "@/components/home/Footer";
 import { getHomeData } from "@/lib/home-data";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Imóveis Capão Novo | Imobiliária em Capão Novo, RS",
+  description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e boas oportunidades no litoral.",
+});
 
 export default async function Home() {
   const { total, latest, sea, types } = await getHomeData();

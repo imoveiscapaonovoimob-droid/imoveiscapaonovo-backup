@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imoveiscapaonovo.com.br/sitemap.xml
+Sitemap: https://www.imoveiscapaonovo.com.br/sitemap.xml

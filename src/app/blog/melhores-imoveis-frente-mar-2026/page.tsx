@@ -17,9 +17,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Os Melhores Imóveis Frente-Mar de 2026 | Guia de Curadoria | Imóveis Capão Novo",
+  title: "Imóveis Frente-Mar em Capão Novo: como escolher em 2026",
   description:
-    "Como reconhecer um verdadeiro imóvel frente-mar em Capão Novo: critérios técnicos de curadoria, distância real do mar, documentação, condomínios de referência e os erros mais comuns na hora de comprar.",
+    "Como reconhecer um imóvel frente-mar em Capão Novo: distância real do mar, documentação, condomínios de referência e erros comuns na compra.",
   keywords: [
     "imóveis frente-mar Capão Novo",
     "casas frente mar Capão da Canoa",
@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     "curadoria imobiliária Capão Novo",
   ],
   alternates: {
-    canonical: "https://imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
+    canonical: "https://www.imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
   },
   openGraph: {
     type: "article",
     locale: "pt_BR",
-    url: "https://imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
+    url: "https://www.imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
     title: "Os Melhores Imóveis Frente-Mar de 2026",
     description:
       "Nossa seleção anual de residências que redefinem o conceito de luxo e 'pé-na-areia' no litoral gaúcho.",
@@ -48,15 +48,15 @@ const jsonLd = {
   headline: "Os Melhores Imóveis Frente-Mar de 2026",
   description:
     "Como reconhecer um verdadeiro imóvel frente-mar em Capão Novo: critérios técnicos de curadoria, documentação e erros comuns na compra.",
-  image: "https://imoveiscapaonovo.com.br/blog2_new.jpeg",
+  image: "https://www.imoveiscapaonovo.com.br/blog2_new.jpeg",
   author: { "@type": "Person", name: "Lenine Kerber" },
   publisher: {
     "@type": "Organization",
     name: "Imóveis Capão Novo",
-    logo: { "@type": "ImageObject", url: "https://imoveiscapaonovo.com.br/icon.png" },
+    logo: { "@type": "ImageObject", url: "https://www.imoveiscapaonovo.com.br/icon.png" },
   },
   datePublished: "2026-08-28",
-  url: "https://imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
+  url: "https://www.imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026",
 };
 
 export default function Page() {
@@ -316,7 +316,7 @@ export default function Page() {
         <ShareButtons
           title="Os Melhores Imóveis Frente-Mar de 2026"
           description="Nossa seleção anual de residências que redefinem o conceito de luxo e 'pé-na-areia' no litoral gaúcho."
-          url="https://imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026"
+          url="https://www.imoveiscapaonovo.com.br/blog/melhores-imoveis-frente-mar-2026"
         />
 
         {/* CTA */}

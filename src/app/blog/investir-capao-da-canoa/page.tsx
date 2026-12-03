@@ -6,9 +6,9 @@ import { ShareButtons } from "@/components/shared/ShareButtons";
 import { TrendingUp, ArrowLeft, AlertTriangle, CheckCircle2, BarChart3, Home, Building2, Landmark } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Por que investir em Capão da Canoa agora? | Análise de Mercado | Imóveis Capão Novo",
+  title: "Por que investir em Capão da Canoa agora?",
   description:
-    "Análise técnica sobre valorização e infraestrutura no Litoral Norte gaúcho. Crescimento populacional, ciclo de crédito, custo de construção e dinâmica de oferta e demanda em Capão da Canoa.",
+    "Valorização e infraestrutura no Litoral Norte gaúcho: população, crédito, custo de construção e oferta e demanda em Capão da Canoa.",
   keywords: [
     "investir em Capão da Canoa",
     "valorização imobiliária litoral norte",
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     "análise mercado imobiliário RS",
   ],
   alternates: {
-    canonical: "https://imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
+    canonical: "https://www.imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
   },
   openGraph: {
     type: "article",
     locale: "pt_BR",
-    url: "https://imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
+    url: "https://www.imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
     title: "Por que investir em Capão da Canoa agora?",
     description:
       "Uma análise técnica sobre valorização e infraestrutura no Litoral Norte gaúcho.",
@@ -37,15 +37,15 @@ const jsonLd = {
   headline: "Por que investir em Capão da Canoa agora?",
   description:
     "Uma análise técnica sobre valorização e infraestrutura no Litoral Norte gaúcho.",
-  image: "https://imoveiscapaonovo.com.br/blog1_new.png",
+  image: "https://www.imoveiscapaonovo.com.br/blog1_new.png",
   author: { "@type": "Organization", name: "Imóveis Capão Novo" },
   publisher: {
     "@type": "Organization",
     name: "Imóveis Capão Novo",
-    logo: { "@type": "ImageObject", url: "https://imoveiscapaonovo.com.br/icon.png" },
+    logo: { "@type": "ImageObject", url: "https://www.imoveiscapaonovo.com.br/icon.png" },
   },
   datePublished: "2026-04-17",
-  url: "https://imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
+  url: "https://www.imoveiscapaonovo.com.br/blog/investir-capao-da-canoa",
 };
 
 export default function Page() {
@@ -403,7 +403,7 @@ export default function Page() {
         <ShareButtons
           title="Por que investir em Capão da Canoa agora?"
           description="Uma análise técnica sobre valorização e infraestrutura no Litoral Norte gaúcho."
-          url="https://imoveiscapaonovo.com.br/blog/investir-capao-da-canoa"
+          url="https://www.imoveiscapaonovo.com.br/blog/investir-capao-da-canoa"
         />
 
         {/* CTA */}

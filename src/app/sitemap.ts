@@ -4,7 +4,13 @@ import Property from '@/models/Property'
 import Condominium from '@/models/Condominium'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://imoveiscapaonovo.com.br'
+  const baseUrl = 'https://www.imoveiscapaonovo.com.br'
+
+  const publishedAt: Record<string, string> = {
+    '/blog/investir-capao-da-canoa': '2026-04-17',
+    '/blog/melhores-imoveis-frente-mar-2026': '2026-08-28',
+    '/blog/barra-norte-capao-da-canoa': '2026-12-03',
+  }
 
   const staticRoutes = [
     '',
@@ -32,12 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/imoveis-costa-serena',
     '/imoveis-velas-da-marina',
     '/imoveis-terrasul',
-    '/exclusividades',
-    '/portfolio',
+    '/guia',
     '/politica-privacidade',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    // Data só onde é conhecida: informar "agora" em tudo faz o Google ignorar o campo
+    ...(publishedAt[route] && { lastModified: new Date(publishedAt[route]) }),
     changeFrequency: 'daily' as const,
     priority: route === '' ? 1 : 0.8,
   }))
@@ -50,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const propertyRoutes: MetadataRoute.Sitemap = properties.map((property: any) => ({
       url: `${baseUrl}/imoveis/${property.slug}`,
-      lastModified: property.updatedAt ?? new Date(),
+      lastModified: property.updatedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     }))
@@ -61,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const condominiumRoutes: MetadataRoute.Sitemap = condominiums.map((condominium: any) => ({
       url: `${baseUrl}/condominios/${condominium.slug}`,
-      lastModified: condominium.updatedAt ?? new Date(),
+      lastModified: condominium.updatedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }))

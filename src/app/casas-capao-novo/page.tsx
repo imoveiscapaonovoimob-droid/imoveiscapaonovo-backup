@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Casas em Capão Novo | Alto Padrão e Frente Mar",
-  description: "Encontre as melhores casas à venda em Capão Novo. Opções em condomínios de luxo, próximo à praia e Posto 4.",
-};
+export const metadata = pageMetadata({
+  path: "/casas-capao-novo",
+  title: "Casas à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Casas à venda em Capão Novo, Capão da Canoa (RS). Veja fotos, preços e detalhes de cada imóvel e fale direto com o corretor pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "casa" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Casas", path: "/casas-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

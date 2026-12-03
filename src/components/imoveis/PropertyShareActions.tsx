@@ -2,6 +2,7 @@
 
 import { Share2, Instagram, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { SITE_URL } from '@/lib/seo';
 
 interface PropertyShareActionsProps {
   title: string;
@@ -17,9 +18,9 @@ export function PropertyShareActions({ title, slug, mainImage, price, bedrooms, 
   const [isGenerating, setIsGenerating] = useState(false);
   
 
-  const url = typeof window !== 'undefined' 
-    ? window.location.href 
-    : `https://imoveiscapaonovo.com.br/imoveis-capao-novo/${slug}`;
+  // Montado pelo slug: ao abrir o imóvel a partir de uma lista, window.location
+  // ainda aponta para a página anterior quando o componente é desenhado.
+  const url = `${SITE_URL}/imoveis/${slug}`;
 
   const message = `Confira este imóvel incrível que encontrei na Imóveis Capão Novo: ${title}`;
 

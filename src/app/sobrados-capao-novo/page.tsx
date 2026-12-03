@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Sobrados em Capão Novo | Exclusividade e Espaço",
-  description: "Encontre os melhores sobrados à venda em Capão Novo. Opções espaçosas, próximas ao mar e com excelente infraestrutura.",
-};
+export const metadata = pageMetadata({
+  path: "/sobrados-capao-novo",
+  title: "Sobrados à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Sobrados à venda em Capão Novo, Capão da Canoa (RS). Veja fotos, preços e detalhes de cada imóvel e fale direto com o corretor pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "sobrado" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Sobrados", path: "/sobrados-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

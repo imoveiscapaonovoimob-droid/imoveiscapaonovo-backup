@@ -1,14 +1,16 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/home/Footer";
 import { MessageCircle, MapPin, ShieldCheck, Waves } from "lucide-react";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Imóveis Capão Novo Posto 5 | A Região Mais Nobre do Litoral",
-  description: "Descubra os melhores imóveis no Posto 5 em Capão Novo. Apartamentos e casas exclusivos na área mais valorizada e tranquila de Capão da Canoa.",
+export const metadata = pageMetadata({
+  path: "/imoveis-capao-novo-posto-5",
+  title: "Imóveis à Venda no Posto 5, Capão Novo | Imóveis Capão Novo",
+  description: "Imóveis à venda no Posto 5 e em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende na região.",
   keywords: ["imóveis posto 5 capão novo", "apartamentos posto 5", "investimento imobiliário capão novo", "posto 5 capão da canoa"],
-};
+});
 
 export default function Page() {
   const faqItems = [
@@ -28,6 +30,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-surface">
+      <BreadcrumbJsonLd items={[{ name: "Posto 5", path: "/imoveis-capao-novo-posto-5" }]} />
       <Header />
       
       {/* Editorial Header Section */}

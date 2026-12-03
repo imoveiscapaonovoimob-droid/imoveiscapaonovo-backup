@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Apartamentos JK em Capão Novo | Inteligência Litorânea",
-  description: "Encontre as melhores opções de apartamentos tipo JK à venda em Capão Novo. Excelente rentabilidade e perfeitos para as férias de verão.",
-};
+export const metadata = pageMetadata({
+  path: "/jks-capao-novo",
+  title: "JK à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Apartamentos JK à venda em Capão Novo, Capão da Canoa (RS), para veraneio ou investimento. Veja fotos e preços e fale com o corretor.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "jk" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "JKs", path: "/jks-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

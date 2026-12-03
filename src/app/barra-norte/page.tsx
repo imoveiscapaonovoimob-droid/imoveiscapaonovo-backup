@@ -5,7 +5,7 @@ import { Footer } from "@/components/home/Footer";
 import { BARRA_NORTE, BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
 import { WHATSAPP_URL } from "@/lib/constants";
 
-const URL = "https://imoveiscapaonovo.com.br/barra-norte";
+const URL = "https://www.imoveiscapaonovo.com.br/barra-norte";
 const TITLE = "Barra Norte Capão da Canoa: lançamento com a Imóveis Capão Novo";
 const DESCRIPTION =
   "Barra Norte, bairro planejado da DeMello em Capão da Canoa. Oceano Barra Norte com 422 lotes a partir de R$ 394.990. Pré-lançamento: entre na lista VIP.";

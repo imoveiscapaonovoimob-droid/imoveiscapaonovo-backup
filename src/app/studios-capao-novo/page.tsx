@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Studios em Capão Novo | Modernidade e Praticidade",
-  description: "Encontre studios modernos e práticos à venda em Capão Novo. Ideais para investimento ou férias com conforto próximo ao mar.",
-};
+export const metadata = pageMetadata({
+  path: "/studios-capao-novo",
+  title: "Studios à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Studios à venda em Capão Novo, Capão da Canoa (RS), para veraneio ou investimento. Veja fotos e preços e fale com o corretor pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "studio" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Studios", path: "/studios-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

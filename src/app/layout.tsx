@@ -18,21 +18,18 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BUSINESS_INFO.url),
   title: "Imóveis Capão Novo | Imobiliária em Capão Novo, RS",
-  description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e as melhores oportunidades do litoral.",
+  description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e boas oportunidades no litoral.",
   keywords: ["imóveis capão novo", "imobiliária capão novo", "imobiliária em capão novo rs", "apartamentos litoral norte rs", "casas capão da canoa", "investimento imobiliário litoral"],
   authors: [{ name: "Imóveis Capão Novo" }],
   viewport: "width=device-width, initial-scale=1.0",
   robots: "index, follow",
-  alternates: {
-    canonical: "https://www.imoveiscapaonovo.com.br/",
-  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://www.imoveiscapaonovo.com.br/",
     title: "Imóveis Capão Novo | Imobiliária em Capão Novo, RS",
-    description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e as melhores oportunidades do litoral.",
+    description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e boas oportunidades no litoral.",
     siteName: "Imóveis Capão Novo",
     images: [{
       url: "/hero.webp",
@@ -44,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Imóveis Capão Novo | Imobiliária em Capão Novo, RS",
-    description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e as melhores oportunidades do litoral.",
+    description: "Imobiliária em Capão Novo (RS) especializada em casas, apartamentos e terrenos à venda. Curadoria local, atendimento direto e boas oportunidades no litoral.",
     images: ["/hero.webp"],
   },
 };

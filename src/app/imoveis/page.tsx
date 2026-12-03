@@ -4,11 +4,14 @@ import { PropertyCard } from '@/components/home/PropertyCard';
 import { searchProperties } from '@/lib/actions/property.actions';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/home/Footer';
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata = {
-  title: 'Busca de Imóveis | Imóveis Capão Novo',
-  description: 'Encontre as melhores casas e apartamentos em Capão Novo e região.',
-};
+export const metadata = pageMetadata({
+  path: "/imoveis",
+  title: "Buscar Imóveis à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Busque casas, apartamentos, sobrados e terrenos à venda em Capão Novo e região por tipo, bairro e faixa de preço.",
+});
 
 export default async function SearchResultsPage(props: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }> | { [key: string]: string | string[] | undefined };
@@ -29,6 +32,7 @@ export default async function SearchResultsPage(props: {
 
   return (
     <main className="min-h-screen bg-[#FDFDFD]">
+      <BreadcrumbJsonLd items={[{ name: "Buscar imóveis", path: "/imoveis" }]} />
       <Header />
       
       {/* Search Header */}

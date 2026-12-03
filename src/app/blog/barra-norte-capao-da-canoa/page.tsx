@@ -7,18 +7,18 @@ import { ArrowLeft, AlertTriangle, Building2, Map, Waves, Scale, FileCheck, Info
 import { BARRA_NORTE, BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
 import { WHATSAPP_URL } from "@/lib/constants";
 
-const BASE = "https://imoveiscapaonovo.com.br";
+const BASE = "https://www.imoveiscapaonovo.com.br";
 const URL = `${BASE}/blog/barra-norte-capao-da-canoa`;
 const COVER = `https://www.imoveiscapaonovo.com.br${BARRA_NORTE_IMAGE.desktop}`;
 const TITLE = "Barra Norte em Capão da Canoa: o novo bairro planejado visto por um corretor";
 const SUBTITLE =
   "O primeiro bairro planejado de Capão da Canoa, analisado por quem vende imóveis no litoral norte todos os dias.";
 const DESCRIPTION =
-  "O que é o Barra Norte, onde fica, quanto custam os lotes do Oceano e como ele se compara a comprar terreno em Capão Novo. Análise de um corretor do litoral norte.";
+  "O que é o Barra Norte, onde fica, quanto custam os lotes do Oceano e como se compara a um terreno em Capão Novo. Análise de um corretor do litoral norte.";
 const PUBLISHED = "2026-12-03";
 
 export const metadata: Metadata = {
-  title: "Barra Norte Capão da Canoa: o novo bairro planejado visto por um corretor | Imóveis Capão Novo",
+  title: "Barra Norte, Capão da Canoa: o novo bairro planejado",
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {

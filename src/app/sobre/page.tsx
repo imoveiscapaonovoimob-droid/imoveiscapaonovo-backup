@@ -2,13 +2,15 @@ import React from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/home/Footer";
 import { Award, Clock, Heart, MessageCircle, Building2, ShieldCheck, TrendingUp } from "lucide-react";
-import type { Metadata } from "next";
 import { WHATSAPP_MESSAGES } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/sobre",
   title: "Sobre Nós | Imóveis Capão Novo",
-  description: "Conheça a história da Imóveis Capão Novo. Especialistas em curadoria imobiliária no litoral gaúcho com foco em qualidade e transparência.",
-};
+  description: "Conheça a Imóveis Capão Novo e o corretor Lenine Kerber, CRECI-RS 85.784F, com atendimento direto em Capão Novo e Capão da Canoa (RS).",
+});
 
 const VALUES = [
   {
@@ -31,6 +33,7 @@ const VALUES = [
 export default function SobrePage() {
   return (
     <main className="min-h-screen bg-white">
+      <BreadcrumbJsonLd items={[{ name: "Sobre", path: "/sobre" }]} />
       <Header />
 
       {/* Hero */}

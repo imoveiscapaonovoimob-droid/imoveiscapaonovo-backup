@@ -1,21 +1,24 @@
-import { Metadata } from 'next';
 import { Header } from "@/components/layout/Header";
 import { ProfileSearch } from "@/components/home/ProfileSearch";
 import { CTA } from "@/components/home/CTA";
 import { Footer } from "@/components/home/Footer";
 import { searchProperties } from "@/lib/actions/property.actions";
 import { PropertyCard } from "@/components/home/PropertyCard";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Vivendas em Capão Novo | Charme e Alto Padrão",
-  description: "Descubra charmosas vivendas à venda em Capão Novo. Imóveis de alto padrão com arquitetura diferenciada e exclusividade.",
-};
+export const metadata = pageMetadata({
+  path: "/vivendas-capao-novo",
+  title: "Vivendas à Venda em Capão Novo | Imóveis Capão Novo",
+  description: "Vivendas à venda em Capão Novo, Capão da Canoa (RS). Veja fotos, preços e detalhes de cada imóvel e fale direto com o corretor pelo WhatsApp.",
+});
 
 export default async function Page() {
   const { properties } = await searchProperties({ category: "vivenda" });
 
   return (
     <main className="min-h-screen">
+      <BreadcrumbJsonLd items={[{ name: "Vivendas", path: "/vivendas-capao-novo" }]} />
       <Header />
 
       {/* HEADER SEO */}

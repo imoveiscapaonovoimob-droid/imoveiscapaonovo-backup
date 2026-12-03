@@ -41,7 +41,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://imoveiscapaonovo.com.br/sitemap.xml',
-    host: 'https://imoveiscapaonovo.com.br',
+    sitemap: 'https://www.imoveiscapaonovo.com.br/sitemap.xml',
+    host: 'https://www.imoveiscapaonovo.com.br',
   }
 }

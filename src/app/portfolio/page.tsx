@@ -3,12 +3,15 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/home/Footer";
 import { PROPERTIES } from "@/data/properties";
 import { PropertyCard } from "@/components/home/PropertyCard";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/portfolio",
   title: "Portfólio | Imóveis Capão Novo",
-  description: "Conheça nosso portfólio completo de imóveis em Capão Novo. Casas, apartamentos, terrenos e imóveis frente ao mar com as melhores condições.",
-};
+  description: "Portfólio de imóveis da Imóveis Capão Novo.",
+  // Mostra imóveis de exemplo (src/data/properties.ts): fora do Google até ter anúncios reais.
+  noindex: true,
+});
 
 export default function PortfolioPage() {
   return (
