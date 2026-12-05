@@ -1,9 +1,5 @@
-import { Header } from "@/components/layout/Header";
-import { PropertyGrid } from "@/components/home/PropertyGrid";
-import { CTA } from "@/components/home/CTA";
-import { Footer } from "@/components/home/Footer";
+import { ListingPage } from "@/components/listings/ListingPage";
 import { pageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
 export const metadata = pageMetadata({
   path: "/imoveis-velas-da-marina",
@@ -13,26 +9,27 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
-      <BreadcrumbJsonLd items={[{ name: "Velas da Marina", path: "/imoveis-velas-da-marina" }]} />
-      <Header />
-      <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">
-          Condomínio Velas da Marina
-        </h1>
-        <article className="prose prose-lg text-secondary max-w-none">
-          <p>
-            Experimente o puro estilo de vida sofisticado e náutico. Conheça e reserve exclusividades dos <strong>imóveis de alto luxo no Velas da Marina</strong>. Uma marina à disposição, praias artificiais particulares, quadras de esporte premium num projeto incomparável de requinte litorâneo no sul do Brasil.
-          </p>
-        </article>
-      </section>
-
-      <div className="bg-secondary/5 py-8">
-        <PropertyGrid />
-      </div>
-
-      <CTA />
-      <Footer />
-    </main>
+    <ListingPage
+      path="/imoveis-velas-da-marina"
+      breadcrumb="Velas da Marina"
+      heading="Imóveis à venda no Condomínio Velas da Marina"
+      intro="Esta página reúne os imóveis que anunciamos no Condomínio Velas da Marina, em Capão da Canoa."
+      match={({ title, location }) => /velas\s+da\s+marina/i.test(`${title} ${location}`)}
+      noun={{ one: "imóvel no Velas da Marina", many: "imóveis no Velas da Marina" }}
+      emptyText="Nenhum imóvel anunciado no Velas da Marina neste momento."
+      sectionTitle="O que conferir antes de comprar em condomínio"
+      checklist={[
+        "Valor da taxa de condomínio e o que ela cobre.",
+        "Regras internas para construir, reformar e alugar por temporada.",
+        "Matrícula atualizada do imóvel no Registro de Imóveis.",
+        "Débitos de condomínio e de IPTU.",
+      ]}
+      faq={[
+        { q: "Não há anúncio no Velas da Marina. E agora?", a: "A lista muda conforme os imóveis entram e são vendidos. Conte ao corretor o que você procura para ser avisado." },
+        { q: "Como visitar um imóvel no Velas da Marina?", a: "Escolha o imóvel e fale com o corretor pelo WhatsApp para combinar o dia e o horário." },
+        { q: "É possível fazer permuta?", a: "Depende de cada proprietário. Os imóveis que aceitam permuta ou parcelamento são negociados caso a caso: conte ao corretor o que você tem a oferecer." },
+      ]}
+      whatsappText="Olá! Procuro um imóvel no Condomínio Velas da Marina."
+    />
   );
 }

@@ -1,38 +1,34 @@
-import { Header } from "@/components/layout/Header";
-import { PropertyGrid } from "@/components/home/PropertyGrid";
-import { CTA } from "@/components/home/CTA";
-import { Footer } from "@/components/home/Footer";
+import { ListingPage } from "@/components/listings/ListingPage";
 import { pageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
 export const metadata = pageMetadata({
   path: "/imoveis-capao-novo-village",
   title: "Imóveis à Venda no Capão Novo Village | Imóveis Capão Novo",
-  description: "Imóveis à venda no Village e em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende na região.",
+  description: "Imóveis à venda no Capão Novo Village, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende na região.",
 });
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
-      <BreadcrumbJsonLd items={[{ name: "Village", path: "/imoveis-capao-novo-village" }]} />
-      <Header />
-      <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">
-          Capão Novo Village
-        </h1>
-        <article className="prose prose-lg text-secondary max-w-none">
-          <p>
-            Beleza natural e um requinte intocável. Os <strong>imóveis no Capão Novo Village</strong> entregam mais do que moradia, entregam a segurança de um ecossistema projetado do zero para famílias com o padrão de exigência inegociável. 
-          </p>
-        </article>
-      </section>
-
-      <div className="bg-secondary/5 py-8">
-        <PropertyGrid />
-      </div>
-
-      <CTA />
-      <Footer />
-    </main>
+    <ListingPage
+      path="/imoveis-capao-novo-village"
+      breadcrumb="Village"
+      heading="Imóveis à venda no Capão Novo Village"
+      intro="Aqui estão só os imóveis que anunciamos no Capão Novo Village, em Capão da Canoa."
+      match={({ title, location }) => /village/i.test(`${title} ${location}`)}
+      noun={{ one: "imóvel no Village", many: "imóveis no Village" }}
+      emptyText="Nenhum imóvel anunciado no Village neste momento."
+      sectionTitle="O que conferir antes de comprar no Village"
+      checklist={[
+        "A distância até o mar, medida no próprio endereço.",
+        "Matrícula atualizada do imóvel no Registro de Imóveis.",
+        "Débitos de IPTU e de condomínio, quando houver.",
+        "O que fica no imóvel: móveis, eletrodomésticos e vaga de garagem.",
+      ]}
+      faq={[
+        { q: "Como visitar um imóvel no Village?", a: "Escolha o imóvel e fale com o corretor pelo WhatsApp para combinar o dia e o horário." },
+        { q: "É possível fazer permuta?", a: "Depende de cada proprietário. Os imóveis que aceitam permuta ou parcelamento são negociados caso a caso: conte ao corretor o que você tem a oferecer." },
+      ]}
+      whatsappText="Olá! Procuro um imóvel no Capão Novo Village."
+    />
   );
 }

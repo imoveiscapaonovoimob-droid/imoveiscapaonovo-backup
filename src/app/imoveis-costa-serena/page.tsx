@@ -1,9 +1,5 @@
-import { Header } from "@/components/layout/Header";
-import { PropertyGrid } from "@/components/home/PropertyGrid";
-import { CTA } from "@/components/home/CTA";
-import { Footer } from "@/components/home/Footer";
+import { ListingPage } from "@/components/listings/ListingPage";
 import { pageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
 export const metadata = pageMetadata({
   path: "/imoveis-costa-serena",
@@ -14,28 +10,27 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
-      <BreadcrumbJsonLd items={[{ name: "Costa Serena", path: "/imoveis-costa-serena" }]} />
-      <Header />
-      <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">
-          Condomínio Costa Serena
-        </h1>
-        <article className="prose prose-lg text-secondary max-w-none">
-          <p>
-            Descubra a serenidade litorânea com exclusividade no <strong>Condomínio Costa Serena</strong> em Capão da Canoa. 
-            Um empreendimento de alto padrão que une conforto, infraestrutura completa e a beleza incomparável do litoral norte gaúcho. 
-            Residências projetadas para quem valoriza qualidade de vida, segurança e sofisticação a poucos metros do mar.
-          </p>
-        </article>
-      </section>
-
-      <div className="bg-secondary/5 py-8">
-        <PropertyGrid />
-      </div>
-
-      <CTA />
-      <Footer />
-    </main>
+    <ListingPage
+      path="/imoveis-costa-serena"
+      breadcrumb="Costa Serena"
+      heading="Imóveis à venda no Condomínio Costa Serena"
+      intro="Esta página reúne os imóveis que anunciamos no Condomínio Costa Serena, em Capão da Canoa."
+      match={({ title, location }) => /costa\s*serena/i.test(`${title} ${location}`)}
+      noun={{ one: "imóvel no Costa Serena", many: "imóveis no Costa Serena" }}
+      emptyText="Nenhum imóvel anunciado no Costa Serena neste momento."
+      sectionTitle="O que conferir antes de comprar em condomínio"
+      checklist={[
+        "Valor da taxa de condomínio e o que ela cobre.",
+        "Regras internas para construir, reformar e alugar por temporada.",
+        "Matrícula atualizada do imóvel no Registro de Imóveis.",
+        "Débitos de condomínio e de IPTU.",
+      ]}
+      faq={[
+        { q: "Não há anúncio no Costa Serena. E agora?", a: "A lista muda conforme os imóveis entram e são vendidos. Conte ao corretor o que você procura para ser avisado." },
+        { q: "Como visitar um imóvel no Costa Serena?", a: "Escolha o imóvel e fale com o corretor pelo WhatsApp para combinar o dia e o horário." },
+        { q: "É possível fazer permuta?", a: "Depende de cada proprietário. Os imóveis que aceitam permuta ou parcelamento são negociados caso a caso: conte ao corretor o que você tem a oferecer." },
+      ]}
+      whatsappText="Olá! Procuro um imóvel no Condomínio Costa Serena."
+    />
   );
 }

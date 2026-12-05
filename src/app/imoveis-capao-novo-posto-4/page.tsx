@@ -1,38 +1,34 @@
-import { Header } from "@/components/layout/Header";
-import { PropertyGrid } from "@/components/home/PropertyGrid";
-import { CTA } from "@/components/home/CTA";
-import { Footer } from "@/components/home/Footer";
+import { ListingPage } from "@/components/listings/ListingPage";
 import { pageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/shared/Breadcrumbs";
 
 export const metadata = pageMetadata({
   path: "/imoveis-capao-novo-posto-4",
   title: "Imóveis à Venda no Posto 4, Capão Novo | Imóveis Capão Novo",
-  description: "Imóveis à venda no Posto 4 e em Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende na região.",
+  description: "Imóveis à venda no Posto 4 de Capão Novo, Capão da Canoa (RS). Veja fotos e preços e fale com o corretor que atende no próprio Posto 4.",
 });
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
-      <BreadcrumbJsonLd items={[{ name: "Posto 4", path: "/imoveis-capao-novo-posto-4" }]} />
-      <Header />
-      <section className="pt-32 pb-8 px-6 lg:px-10 max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-serif text-primary mb-6">
-          Imóveis Capão Novo Posto 4
-        </h1>
-        <article className="prose prose-lg text-secondary max-w-none">
-          <p>
-            O prestígio e a tranquilidade no coração do litoral. Descubra nossas seleções premium de <strong>imóveis Capão Novo Posto 4</strong> e faça um negócio seguro e garantido na faixa de areia mais desejada.
-          </p>
-        </article>
-      </section>
-
-      <div className="bg-secondary/5 py-8">
-        <PropertyGrid />
-      </div>
-
-      <CTA />
-      <Footer />
-    </main>
+    <ListingPage
+      path="/imoveis-capao-novo-posto-4"
+      breadcrumb="Posto 4"
+      heading="Imóveis à venda no Posto 4, Capão Novo"
+      intro="Aqui estão só os imóveis que anunciamos no Posto 4. Nosso endereço é no próprio Posto 4, na Rua das Sempre-Vivas, 3813."
+      match={({ title, location }) => /posto\s*0?4(?!\d)/i.test(`${title} ${location}`)}
+      noun={{ one: "imóvel no Posto 4", many: "imóveis no Posto 4" }}
+      emptyText="Nenhum imóvel anunciado no Posto 4 neste momento."
+      sectionTitle="O que conferir antes de comprar no Posto 4"
+      checklist={[
+        "A distância até o mar, medida no próprio endereço.",
+        "Matrícula atualizada do imóvel no Registro de Imóveis.",
+        "Débitos de IPTU e de condomínio, quando houver.",
+        "O que fica no imóvel: móveis, eletrodomésticos e vaga de garagem.",
+      ]}
+      faq={[
+        { q: "Como visitar um imóvel no Posto 4?", a: "Escolha o imóvel e fale com o corretor pelo WhatsApp para combinar o dia e o horário." },
+        { q: "É possível fazer permuta?", a: "Depende de cada proprietário. Os imóveis que aceitam permuta ou parcelamento são negociados caso a caso: conte ao corretor o que você tem a oferecer." },
+      ]}
+      whatsappText="Olá! Procuro um imóvel no Posto 4 de Capão Novo."
+    />
   );
 }

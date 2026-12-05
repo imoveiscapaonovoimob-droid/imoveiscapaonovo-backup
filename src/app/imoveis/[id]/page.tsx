@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { removedListingPath } from '@/lib/removed-listing';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -122,6 +123,9 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   const result = await getPropertyBySlugOrId(id);
 
   if (!result.success || !result.property) {
+    // falha do banco não é imóvel removido: só redireciona quando a busca funcionou
+    const destination = result.error ? null : removedListingPath(id);
+    if (destination) redirect(destination);
     notFound();
   }
 
