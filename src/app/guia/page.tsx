@@ -41,7 +41,7 @@ const FAQ_ITEMS: { question: string; answer: string; link?: { text: string; href
   },
   {
     question: "O que é o Barra Norte, em Capão da Canoa?",
-    answer: "É um bairro planejado da DeMello Incorporações na entrada norte de Capão da Canoa, entre a Estrada do Mar e a Avenida Paraguassu, a cerca de 900 metros da praia. O primeiro condomínio é o Oceano Barra Norte, com 422 lotes a partir de 300 m². O empreendimento está em pré-lançamento e as vendas ainda não estão liberadas; dá para entrar na lista VIP pelo site de vendas do Barra Norte.",
+    answer: "É um bairro planejado da DeMello Incorporações na entrada norte de Capão da Canoa, entre a Estrada do Mar e a Avenida Paraguassu, a cerca de 900 metros da praia. O primeiro condomínio é o Oceano Barra Norte, com 422 lotes a partir de 300 m². O Oceano foi lançado em dezembro de 2026 e as reservas estão abertas pelo site de vendas do Barra Norte.",
     link: { text: "site de vendas do Barra Norte", href: BARRA_NORTE.home },
   },
 ];

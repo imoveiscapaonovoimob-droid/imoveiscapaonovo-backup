@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TrendingUp, PenTool, Building2 } from "lucide-react";
+import { TrendingUp, PenTool, Building2, Wallet, Home } from "lucide-react";
 import { BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,26 @@ const ARTICLES = [
     icon: <Building2 size={14} />,
     href: "/blog/barra-norte-capao-da-canoa",
     featured: true,
+  },
+  {
+    category: "Investimento · Lançamentos",
+    title: "Vale a pena investir em lote no Barra Norte? O que um corretor olharia antes de comprar",
+    excerpt: "Preço de lançamento, pagamento em 72 meses e os riscos que valem uma pergunta antes de reservar.",
+    image: BARRA_NORTE_IMAGE.desktop,
+    alt: BARRA_NORTE_IMAGE.alt,
+    imageClass: "object-right", // recorte sem o texto da arte
+    icon: <Wallet size={14} />,
+    href: "/blog/investir-lote-barra-norte",
+  },
+  {
+    category: "Condomínios · Análise",
+    title: "Condomínio dentro de um bairro planejado: o que muda em relação aos condomínios do litoral",
+    excerpt: "Por que o Oceano Barra Norte foi pensado para quem vai morar o ano todo no litoral.",
+    image: BARRA_NORTE_IMAGE.desktop,
+    alt: BARRA_NORTE_IMAGE.alt,
+    imageClass: "object-right", // recorte sem o texto da arte
+    icon: <Home size={14} />,
+    href: "/blog/condominio-dentro-de-bairro-planejado-capao-da-canoa",
   },
   {
     category: "Estratégia",
@@ -70,7 +90,7 @@ export const Blog = () => {
                       alt={article.title}
                       width={800}
                       height={500}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                      className={cn("w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out", article.imageClass)}
                     />
                   )}
                 </div>

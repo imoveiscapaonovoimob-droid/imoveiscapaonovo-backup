@@ -4,7 +4,7 @@ const HREF =
   "https://barranortecapaovendas.com.br/?utm_source=imoveiscapaonovo&utm_medium=banner&utm_campaign=barra-norte";
 const TITLE = "Barra Norte Capão da Canoa: lotes do Oceano Barra Norte";
 const ALT =
-  "Barra Norte, bairro planejado em Capão da Canoa: Oceano Barra Norte, 422 lotes em condomínio fechado a 900 m da praia. Lista VIP com Imóveis Capão Novo.";
+  "Barra Norte, bairro planejado em Capão da Canoa: Oceano Barra Norte, 422 lotes em condomínio fechado a 900 m da praia, com a Imóveis Capão Novo.";
 
 interface BarraNorteBannerProps {
   sectionClassName?: string;

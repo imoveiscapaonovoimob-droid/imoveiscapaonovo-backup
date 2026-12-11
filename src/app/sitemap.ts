@@ -9,7 +9,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const publishedAt: Record<string, string> = {
     '/blog/investir-capao-da-canoa': '2026-04-17',
     '/blog/melhores-imoveis-frente-mar-2026': '2026-08-28',
-    '/blog/barra-norte-capao-da-canoa': '2026-12-03',
+    '/blog/barra-norte-capao-da-canoa': '2026-12-11',
+    '/blog/investir-lote-barra-norte': '2026-12-11',
+    '/blog/condominio-dentro-de-bairro-planejado-capao-da-canoa': '2026-12-11',
   }
 
   const staticRoutes = [
@@ -20,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog/investir-capao-da-canoa',
     '/blog/melhores-imoveis-frente-mar-2026',
     '/blog/barra-norte-capao-da-canoa',
+    '/blog/investir-lote-barra-norte',
+    '/blog/condominio-dentro-de-bairro-planejado-capao-da-canoa',
     '/barra-norte',
     '/casas-capao-novo',
     '/apartamentos-capao-novo',

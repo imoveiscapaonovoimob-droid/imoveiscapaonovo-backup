@@ -7,6 +7,9 @@ export const BARRA_NORTE = {
   oceano: 'https://barranortecapaovendas.com.br/oceano.html',
   localizacao: 'https://barranortecapaovendas.com.br/localizacao-barra-norte.html',
   comoComprar: 'https://barranortecapaovendas.com.br/como-comprar-lote-barra-norte.html',
+  perguntas: 'https://barranortecapaovendas.com.br/oceano-barra-norte-perguntas-e-respostas.html',
+  loteSecoOuMolhado: 'https://barranortecapaovendas.com.br/lote-seco-ou-molhado-oceano-barra-norte.html',
+  guia: 'https://barranortecapaovendas.com.br/guia-barra-norte.html',
 };
 
 export const BARRA_NORTE_IMAGE = {

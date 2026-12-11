@@ -39,8 +39,8 @@ export default function Page() {
           <div>
             <h2 className="mb-2 text-2xl md:text-3xl">Procurando lote em condomínio fechado?</h2>
             <p className="max-w-[62ch] text-texto">
-              O Oceano Barra Norte, primeiro condomínio do novo bairro planejado de Capão da Canoa, terá 422 lotes a partir
-              de 300 m², com parcelamento direto. Está em pré-lançamento, com lista VIP aberta.
+              O Oceano Barra Norte, primeiro condomínio do novo bairro planejado de Capão da Canoa, foi lançado com 422 lotes
+              a partir de 300 m² e pagamento em 72 meses. As reservas estão abertas.
             </p>
           </div>
           <a href={BARRA_NORTE.home} className="btn btn-solid shrink-0">Conhecer o Barra Norte</a>
