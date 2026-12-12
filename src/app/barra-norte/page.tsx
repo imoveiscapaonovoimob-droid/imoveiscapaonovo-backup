@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     siteName: "Imóveis Capão Novo",
-    images: [{ url: `https://www.imoveiscapaonovo.com.br${BARRA_NORTE_IMAGE.desktop}`, width: 2000, height: 500, alt: BARRA_NORTE_IMAGE.alt }],
+    images: [{ url: `https://www.imoveiscapaonovo.com.br${BARRA_NORTE_IMAGE.desktop}`, width: 2720, height: 680, alt: BARRA_NORTE_IMAGE.alt }],
   },
 };
 
@@ -39,8 +39,8 @@ export default function Page() {
           <img
             src={BARRA_NORTE_IMAGE.desktop}
             alt={BARRA_NORTE_IMAGE.alt}
-            width={2000}
-            height={500}
+            width={2720}
+            height={680}
             fetchPriority="high"
             className="h-auto w-full rounded-2xl"
           />

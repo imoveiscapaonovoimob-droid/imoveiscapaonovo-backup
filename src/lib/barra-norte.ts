@@ -13,7 +13,7 @@ export const BARRA_NORTE = {
 };
 
 export const BARRA_NORTE_IMAGE = {
-  desktop: '/banners/banner-site-desktop.jpg',
-  mobile: '/banners/banner-site-mobile.jpg',
-  alt: 'Barra Norte, bairro planejado em Capão da Canoa, e o condomínio Oceano Barra Norte',
+  desktop: '/banners/banner-site-desktop.jpg?v=2',
+  mobile: '/banners/banner-site-mobile.jpg?v=2',
+  alt: 'Barra Norte, bairro planejado em Capão da Canoa: Oceano Barra Norte, 422 lotes em condomínio fechado a 900 m da praia. Oceano lançado, reservas abertas com Imóveis Capão Novo.',
 };
