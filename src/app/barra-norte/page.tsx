@@ -86,6 +86,7 @@ export default function Page() {
         <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
           <li><a href={BARRA_NORTE.oceano} className="link-sublinhado">Lotes e preços do Oceano</a></li>
           <li><Link href="/blog/barra-norte-capao-da-canoa" className="link-sublinhado">Leia nossa análise do Barra Norte</Link></li>
+          <li>Na mídia: <Link href="/blog/exame-demello-barra-norte" className="link-sublinhado">Exame, 11/12/2026</Link></li>
           <li><Link href="/blog/investir-lote-barra-norte" className="link-sublinhado">Vale a pena investir em lote no Barra Norte?</Link></li>
           <li><Link href="/blog/condominio-dentro-de-bairro-planejado-capao-da-canoa" className="link-sublinhado">Condomínio dentro de um bairro planejado</Link></li>
         </ul>

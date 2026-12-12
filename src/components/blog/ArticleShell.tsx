@@ -22,9 +22,16 @@ interface ArticleMeta {
   published: string;
 }
 
-type ShellMeta = Omit<ArticleMeta, "metaTitle">;
+type ShellMeta = Omit<ArticleMeta, "metaTitle"> & {
+  /** Notícia sobre algo publicado por terceiros: usa NewsArticle e cita a fonte */
+  newsCitation?: string;
+  /** Texto alternativo da capa e da imagem de compartilhamento (padrão: o do Barra Norte) */
+  imageAlt?: string;
+};
 
-export function articleMetadata({ path, metaTitle, title, description, published }: ArticleMeta): Metadata {
+export function articleMetadata({
+  path, metaTitle, title, description, published, imageAlt = BARRA_NORTE_IMAGE.alt,
+}: ArticleMeta & { imageAlt?: string }): Metadata {
   const url = `${BASE}${path}`;
   return {
     title: metaTitle,
@@ -38,18 +45,18 @@ export function articleMetadata({ path, metaTitle, title, description, published
       description,
       siteName: "Imóveis Capão Novo",
       publishedTime: published,
-      images: [{ url: COVER, width: 2720, height: 680, alt: BARRA_NORTE_IMAGE.alt }],
+      images: [{ url: COVER, width: 2720, height: 680, alt: imageAlt }],
     },
     twitter: { card: "summary_large_image", title, description, images: [COVER] },
   };
 }
 
-function articleJsonLd({ path, title, description, published, modified }: ShellMeta & { modified?: string }) {
+function articleJsonLd({ path, title, description, published, modified, newsCitation }: ShellMeta & { modified?: string }) {
   const url = `${BASE}${path}`;
   return [
     {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": newsCitation ? "NewsArticle" : "Article",
       headline: title,
       description,
       image: COVER,
@@ -61,6 +68,7 @@ function articleJsonLd({ path, title, description, published, modified }: ShellM
       },
       datePublished: published,
       ...(modified && { dateModified: modified }),
+      ...(newsCitation && { citation: newsCitation }),
       mainEntityOfPage: url,
       url,
     },
@@ -86,7 +94,7 @@ interface ArticleShellProps extends ShellMeta {
   children: React.ReactNode;
 }
 
-export function ArticleShell({ heading, subtitle, seal, cta, modified, children, ...meta }: ArticleShellProps) {
+export function ArticleShell({ heading, subtitle, seal, cta, modified, children, imageAlt = BARRA_NORTE_IMAGE.alt, ...meta }: ArticleShellProps) {
   const url = `${BASE}${meta.path}`;
   return (
     <main className="min-h-screen bg-white">
@@ -103,7 +111,7 @@ export function ArticleShell({ heading, subtitle, seal, cta, modified, children,
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={BARRA_NORTE_IMAGE.desktop}
-            alt={BARRA_NORTE_IMAGE.alt}
+            alt={imageAlt}
             className="absolute inset-x-0 top-0 h-full w-full object-cover object-right md:h-[240%] md:object-top"
           />
         </picture>

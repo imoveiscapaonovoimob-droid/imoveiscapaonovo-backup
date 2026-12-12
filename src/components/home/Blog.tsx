@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TrendingUp, PenTool, Building2, Wallet, Home } from "lucide-react";
+import { TrendingUp, PenTool, Building2, Wallet, Home, Newspaper } from "lucide-react";
 import { BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,16 @@ const ARTICLES = [
     icon: <Building2 size={14} />,
     href: "/blog/barra-norte-capao-da-canoa",
     featured: true,
+  },
+  {
+    category: "Na mídia · Lançamentos",
+    title: "Exame destaca a DeMello: do arroz ao bairro planejado de Capão da Canoa",
+    excerpt: "O que a reportagem de 11 de dezembro revela sobre o Barra Norte e por que ela interessa a quem está de olho no Oceano.",
+    image: BARRA_NORTE_IMAGE.desktop,
+    alt: BARRA_NORTE_IMAGE.alt,
+    imageClass: "object-right", // recorte sem o texto da arte
+    icon: <Newspaper size={14} />,
+    href: "/blog/exame-demello-barra-norte",
   },
   {
     category: "Investimento · Lançamentos",
