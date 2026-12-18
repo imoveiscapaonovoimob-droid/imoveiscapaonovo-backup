@@ -27,11 +27,18 @@ type ShellMeta = Omit<ArticleMeta, "metaTitle"> & {
   newsCitation?: string;
   /** Texto alternativo da capa e da imagem de compartilhamento (padrão: o do Barra Norte) */
   imageAlt?: string;
+  /** Capa própria (padrão: banner do Barra Norte). src é um caminho local, ex. /images/core/capa.jpg */
+  cover?: { src: string; alt: string; width: number; height: number };
+  /** Legenda sob o subtítulo (padrão: "Imagem ilustrativa") */
+  coverNote?: string;
 };
 
 export function articleMetadata({
-  path, metaTitle, title, description, published, imageAlt = BARRA_NORTE_IMAGE.alt,
-}: ArticleMeta & { imageAlt?: string }): Metadata {
+  path, metaTitle, title, description, published, imageAlt = BARRA_NORTE_IMAGE.alt, cover,
+}: ArticleMeta & { imageAlt?: string; cover?: ShellMeta["cover"] }): Metadata {
+  const ogImage = cover
+    ? { url: `${BASE}${cover.src}`, width: cover.width, height: cover.height, alt: cover.alt }
+    : { url: COVER, width: 2720, height: 680, alt: imageAlt };
   const url = `${BASE}${path}`;
   return {
     title: metaTitle,
@@ -45,13 +52,13 @@ export function articleMetadata({
       description,
       siteName: "Imóveis Capão Novo",
       publishedTime: published,
-      images: [{ url: COVER, width: 2720, height: 680, alt: imageAlt }],
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description, images: [COVER] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
   };
 }
 
-function articleJsonLd({ path, title, description, published, modified, newsCitation }: ShellMeta & { modified?: string }) {
+function articleJsonLd({ path, title, description, published, modified, newsCitation, cover }: ShellMeta & { modified?: string }) {
   const url = `${BASE}${path}`;
   return [
     {
@@ -59,7 +66,7 @@ function articleJsonLd({ path, title, description, published, modified, newsCita
       "@type": newsCitation ? "NewsArticle" : "Article",
       headline: title,
       description,
-      image: COVER,
+      image: cover ? `${BASE}${cover.src}` : COVER,
       author: { "@type": "Person", name: "Lenine Kerber" },
       publisher: {
         "@type": "Organization",
@@ -106,15 +113,20 @@ export function ArticleShell({ heading, subtitle, seal, cta, modified, children,
 
       {/* Capa: os recortes escolhidos não trazem o texto da arte atrás do título */}
       <section className="pt-32 pb-0 relative overflow-hidden">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={BARRA_NORTE_IMAGE.mobile} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={BARRA_NORTE_IMAGE.desktop}
-            alt={imageAlt}
-            className="absolute inset-x-0 top-0 h-full w-full object-cover object-right md:h-[240%] md:object-top"
-          />
-        </picture>
+        {meta.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={meta.cover.src} alt={meta.cover.alt} className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <picture>
+            <source media="(min-width: 768px)" srcSet={BARRA_NORTE_IMAGE.mobile} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={BARRA_NORTE_IMAGE.desktop}
+              alt={imageAlt}
+              className="absolute inset-x-0 top-0 h-full w-full object-cover object-right md:h-[240%] md:object-top"
+            />
+          </picture>
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/70 to-white" />
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-20 sm:py-32">
           <Link
@@ -132,7 +144,7 @@ export function ArticleShell({ heading, subtitle, seal, cta, modified, children,
             {heading}
           </h1>
           <p className="text-white/85 text-lg sm:text-xl font-serif italic leading-relaxed max-w-2xl">{subtitle}</p>
-          <p className="mt-6 text-xs text-white/60">Imagem ilustrativa</p>
+          <p className="mt-6 text-xs text-white/60">{meta.coverNote ?? "Imagem ilustrativa"}</p>
         </div>
       </section>
 

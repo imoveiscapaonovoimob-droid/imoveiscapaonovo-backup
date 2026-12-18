@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { TrendingUp, PenTool, Building2, Wallet, Home, Newspaper } from "lucide-react";
+import { TrendingUp, PenTool, Building2, Wallet, Home, Newspaper, Waves } from "lucide-react";
 import { BARRA_NORTE_IMAGE } from "@/lib/barra-norte";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,15 @@ const ARTICLES = [
     icon: <Building2 size={14} />,
     href: "/blog/barra-norte-capao-da-canoa",
     featured: true,
+  },
+  {
+    category: "Lançamentos · Condomínios",
+    title: "CORE em Capão da Canoa: 289 lotes, lagos e área de convivência no litoral norte gaúcho",
+    excerpt: "Dois núcleos separados: um privativo, para morar, e outro de convivência, com esporte, bem-estar e lazer.",
+    image: "/images/core/core-vista-aerea-do-conjunto.jpg",
+    alt: "CORE, empreendimento horizontal em Capão da Canoa: vista aérea do conjunto (imagem meramente ilustrativa)",
+    icon: <Waves size={14} />,
+    href: "/core-capao-da-canoa",
   },
   {
     category: "Na mídia · Lançamentos",
